@@ -1,0 +1,355 @@
+<title>P29 Redo Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600;700&display=swap">
+<style>
+:root {
+  --ground: #f4f6f5; --surface: #ffffff; --ink: #1b2320; --muted: #56625d; --line: #c6cfca; --soft: #eef1ef;
+  --redo: #b3261e; --redo-tint: #fbeae8;
+  --infer: #5b3fc4; --infer-tint: #efebfc;
+  --hand: #8f5a00; --hand-tint: #fcf0d8;
+  --sans: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ground: #121614; --surface: #1a201d; --ink: #e2e8e4; --muted: #a2ada8; --line: #3b4540; --soft: #222a26;
+    --redo: #ff958a; --redo-tint: #3a1c19; --infer: #b8a8f6; --infer-tint: #251f3d; --hand: #f0bd5e; --hand-tint: #362a12;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #121614; --surface: #1a201d; --ink: #e2e8e4; --muted: #a2ada8; --line: #3b4540; --soft: #222a26;
+  --redo: #ff958a; --redo-tint: #3a1c19; --infer: #b8a8f6; --infer-tint: #251f3d; --hand: #f0bd5e; --hand-tint: #362a12;
+}
+body { background: var(--ground); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6;
+       padding-inline: 20px; padding-block: 36px 64px; }
+main { max-width: 1180px; margin-inline: auto; display: grid; gap: 44px; }
+.prose { max-width: 76ch; }
+h1 { font-size: 29px; line-height: 1.2; margin: 0 0 10px; text-wrap: balance; letter-spacing: -0.01em; }
+h2 { font-size: 21px; line-height: 1.3; margin: 0 0 8px; text-wrap: balance; }
+p { margin: 0 0 12px; }
+ul, ol { margin: 0; padding-left: 22px; }
+li { margin-bottom: 8px; }
+.muted { color: var(--muted); }
+a { color: var(--ink); }
+code { font-family: var(--mono); font-size: 0.86em; background: var(--soft); padding: 1px 4px; border-radius: 3px; overflow-wrap: anywhere; }
+td.nw code { white-space: nowrap; overflow-wrap: normal; }
+.eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 8px; }
+.summary { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px 24px; max-width: 88ch; }
+.summary li:last-child { margin-bottom: 0; }
+.legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px 24px; font-size: 14px;
+          background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; }
+.legend div { display: flex; gap: 10px; align-items: flex-start; }
+.sw { flex: none; width: 30px; height: 18px; border-radius: 4px; border: 2px solid var(--line); background: var(--surface); margin-top: 3px; }
+.sw.redo { background: var(--redo-tint); border-color: var(--redo); }
+.sw.infer { background: var(--infer-tint); border-color: var(--infer); }
+.sw.hand { background: var(--hand-tint); border-color: var(--hand); }
+.sw.kept { border-style: dashed; border-color: var(--muted); }
+.sw.notyet { border-style: dotted; background: var(--ground); border-color: var(--muted); }
+.sw.slide { background: var(--soft); border-color: var(--ink); border-width: 3px; }
+figure { margin: 0; }
+.diagram { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+.diagram svg { display: block; width: 100%; min-width: 960px; height: auto; }
+figcaption { font-size: 14.5px; color: var(--muted); margin-top: 10px; max-width: 88ch; }
+.n { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+.n.redo { fill: var(--redo-tint); stroke: var(--redo); stroke-width: 2; }
+.n.infer { fill: var(--infer-tint); stroke: var(--infer); stroke-width: 2; }
+.n.hand { fill: var(--hand-tint); stroke: var(--hand); stroke-width: 2; }
+.n.kept { stroke: var(--muted); stroke-dasharray: 7 4; }
+.n.notyet { fill: var(--ground); stroke: var(--muted); stroke-dasharray: 2 4; }
+.n.slide { fill: var(--soft); stroke: var(--ink); stroke-width: 2.5; }
+.tg { font: 600 11px var(--sans); letter-spacing: 0.04em; fill: var(--muted); }
+.tg.redo { fill: var(--redo); } .tg.infer { fill: var(--infer); } .tg.hand { fill: var(--hand); } .tg.slide { fill: var(--ink); }
+.pn { font: 700 12px var(--mono); fill: var(--ink); }
+.ds { font: 400 12px var(--sans); fill: var(--ink); }
+.td { font: 600 12px var(--sans); fill: var(--ink); }
+.e { fill: none; stroke: var(--muted); stroke-width: 1.6; }
+.e.dash { stroke-dasharray: 5 4; }
+.mk { fill: var(--muted); }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+.chip { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 1px 9px; border-radius: 10px; border: 1.5px solid var(--line); white-space: nowrap; }
+.chip.redo { color: var(--redo); border-color: var(--redo); background: var(--redo-tint); }
+.chip.infer { color: var(--infer); border-color: var(--infer); background: var(--infer-tint); }
+.chip.hand { color: var(--hand); border-color: var(--hand); background: var(--hand-tint); }
+.chip.kept { color: var(--muted); border-style: dashed; }
+.chip.notyet { color: var(--muted); border-style: dotted; }
+.chip.asis { color: var(--muted); }
+</style>
+
+<main>
+  <header class="prose">
+    <div class="eyebrow">Project 29 · BioHackathon Europe 2026 · status on 10 December 2026</div>
+    <h1>Project 29: what to redo, and what was inferred</h1>
+    <p class="muted">The November work of Project 29, process by process, marked by what each one needs before everything is run again from scratch. <b>Inferred</b>: the November script was not found, so its rules were read from the November tables; they need confirming. <b>Redo</b>: the process read the 1,326 or the 1,331 version of the tables, or mixed versions, so it has to run again on one set of tables (which one is a decision still to take; this page does not take it). The other marks say what was done by hand, what was kept from November because it needs GPUs or days of downloads, and what is not reproduced yet. Which file each process read is on the <a href="lineage.html">lineage page</a>.</p>
+  </header>
+
+  <section class="summary">
+    <h2>In short</h2>
+    <ul>
+      <li><b>Inferred, to confirm:</b> steps 1, 3, 4, 7, 8, 9 and 11 were rebuilt without their November script. Two rules of step 11 are guesses. How the 1,326 and 1,331 versions were made is not recorded.</li>
+      <li><b>Redo on one set of tables:</b> every process behind the slide: the gender dedup, gender run 2, steps 12, 14, 15, 16 and 17, and the November downloads. Gender run 2 needs the GPUs of MN5; the downloads need days of OpenAlex budget.</li>
+      <li><b>By hand, still to do:</b> the ID fixes of step 6 (made in November, not recorded) and the check of the 233 persons of <code>review_gender.tsv</code> (never done).</li>
+      <li><b>Not reproduced yet:</b> academic age, the ELIXIR Nodes notebooks, <code>node_gender.py</code>, the exploratory analysis and <code>plots_careers.py</code>. The Nodes notebooks read a fourth authors table (22,194 rows: the 1,326 version plus the 51 hand authorships, entered twice).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>The map</h2>
+    <div class="legend">
+      <div><i class="sw infer"></i><span>Inferred: script not found, rules read from the November tables; to confirm. Also used for the two versions whose origin is unknown.</span></div>
+      <div><i class="sw redo"></i><span>Redo on one set of tables: it read the 1,326 or 1,331 version, or mixed versions.</span></div>
+      <div><i class="sw hand"></i><span>Done by hand: to do, or to record.</span></div>
+      <div><i class="sw kept"></i><span>Kept from November: needs GPUs or days of downloads to make again.</span></div>
+      <div><i class="sw notyet"></i><span>Not reproduced yet; its November scripts exist.</span></div>
+      <div><i class="sw"></i><span>As is: nothing to redo.</span></div>
+    </div>
+    <figure style="margin-top:16px">
+      <div class="diagram">
+<svg viewBox="0 0 1190 1801" role="img" aria-label="The November processes of Project 29, marked by what each needs: steps 1 to 11 build the tables, most of them inferred and to confirm; the 1,326 and 1,331 versions branch off after steps 4 and 5; every process behind the slide (dedup, gender run 2, steps 12 to 17, the downloads) is to redo on one version; hand work to do in steps 6 and the gender review; five analyses not reproduced yet.">
+<defs><marker id="rm-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="mk" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<polyline class="e" points="160,119 160,148" marker-end="url(#rm-a)"/>
+<polyline class="e" points="160,237 160,266" marker-end="url(#rm-a)"/>
+<polyline class="e" points="160,355 160,384" marker-end="url(#rm-a)"/>
+<polyline class="e" points="160,473 160,502" marker-end="url(#rm-a)"/>
+<polyline class="e" points="160,591 160,620" marker-end="url(#rm-a)"/>
+<polyline class="e" points="160,709 160,738" marker-end="url(#rm-a)"/>
+<polyline class="e" points="160,827 160,856" marker-end="url(#rm-a)"/>
+<polyline class="e" points="160,945 160,974" marker-end="url(#rm-a)"/>
+<polyline class="e" points="160,1063 160,1092" marker-end="url(#rm-a)"/>
+<polyline class="e" points="160,1181 160,1210" marker-end="url(#rm-a)"/>
+<polyline class="e" points="295,428 315,428" marker-end="url(#rm-a)"/>
+<polyline class="e" points="585,428 605,428" marker-end="url(#rm-a)"/>
+<polyline class="e" points="295,546 315,546" marker-end="url(#rm-a)"/>
+<polyline class="e" points="295,1018 315,1018" marker-end="url(#rm-a)"/>
+<polyline class="e" points="450,1063 450,1092" marker-end="url(#rm-a)"/>
+<polyline class="e" points="450,1181 450,1210" marker-end="url(#rm-a)"/>
+<polyline class="e" points="450,1299 450,1328" marker-end="url(#rm-a)"/>
+<polyline class="e" points="450,1417 450,1446" marker-end="url(#rm-a)"/>
+<polyline class="e" points="450,1535 450,1564" marker-end="url(#rm-a)"/>
+<polyline class="e" points="585,546 760,546 760,1210" marker-end="url(#rm-a)"/>
+<polyline class="e" points="585,1136 690,1136 690,1210" marker-end="url(#rm-a)"/>
+<polyline class="e" points="895,1018 820,1018 820,1210" marker-end="url(#rm-a)"/>
+<polyline class="e" points="1030,1181 1030,1210" marker-end="url(#rm-a)"/>
+<polyline class="e" points="1030,1299 1030,1328" marker-end="url(#rm-a)"/>
+<polyline class="e" points="450,1653 450,1682" marker-end="url(#rm-a)"/>
+<polyline class="e" points="760,1299 760,1682" marker-end="url(#rm-a)"/>
+<polyline class="e" points="1030,1535 1030,1682" marker-end="url(#rm-a)"/>
+<rect class="n infer" x="25" y="30" width="270" height="89" rx="7"/>
+<text class="tg infer" x="39" y="50">INFERRED · TO CONFIRM</text>
+<text class="pn" x="39" y="70">01_fine_papers.py</text>
+<text class="ds" x="39" y="88">script not found; rule rewritten</text>
+<text class="td" x="39" y="106">→ confirm (output identical)</text>
+<rect class="n asis" x="25" y="148" width="270" height="89" rx="7"/>
+<text class="tg asis" x="39" y="168">AS IS · NOTHING TO REDO</text>
+<text class="pn" x="39" y="188">02_openalex.py</text>
+<text class="ds" x="39" y="206">November script, unchanged</text>
+<text class="td" x="39" y="224">→ nothing (OpenAlex has changed)</text>
+<rect class="n infer" x="25" y="266" width="270" height="89" rx="7"/>
+<text class="tg infer" x="39" y="286">INFERRED · TO CONFIRM</text>
+<text class="pn" x="39" y="306">03_lookups.py</text>
+<text class="ds" x="39" y="324">rule read from match_method</text>
+<text class="td" x="39" y="342">→ confirm (all 47 found again)</text>
+<rect class="n infer" x="25" y="384" width="270" height="89" rx="7"/>
+<text class="tg infer" x="39" y="404">INFERRED · TO CONFIRM</text>
+<text class="pn" x="39" y="424">04_full_authors.py</text>
+<text class="ds" x="39" y="442">script not found; rule rewritten</text>
+<text class="td" x="39" y="460">→ confirm the full author lists</text>
+<rect class="n hand" x="25" y="502" width="270" height="89" rx="7"/>
+<text class="tg hand" x="39" y="522">BY HAND · RECORDED</text>
+<text class="pn" x="39" y="542">05_hand_papers.py</text>
+<text class="ds" x="39" y="560">6 works, 51 authors typed in</text>
+<text class="td" x="39" y="578">→ check curation/ once</text>
+<rect class="n hand" x="25" y="620" width="270" height="89" rx="7"/>
+<text class="tg hand" x="39" y="640">BY HAND · TO DO</text>
+<text class="pn" x="39" y="660">06_orcids.py</text>
+<text class="ds" x="39" y="678">ID fixes made by hand, no list</text>
+<text class="td" x="39" y="696">→ redo the fixes and record them</text>
+<rect class="n infer" x="25" y="738" width="270" height="89" rx="7"/>
+<text class="tg infer" x="39" y="758">INFERRED · TO CONFIRM</text>
+<text class="pn" x="39" y="778">07_preprints.py</text>
+<text class="ds" x="39" y="796">2 hand fixes turned into a rule</text>
+<text class="td" x="39" y="814">→ confirm (1,331 of 1,332 match)</text>
+<rect class="n infer" x="25" y="856" width="270" height="89" rx="7"/>
+<text class="tg infer" x="39" y="876">INFERRED · TO CONFIRM</text>
+<text class="pn" x="39" y="896">08_final_tables.py</text>
+<text class="ds" x="39" y="914">script not found; 69 columns</text>
+<text class="td" x="39" y="932">→ confirm the duplicates rule</text>
+<rect class="n infer" x="25" y="974" width="270" height="89" rx="7"/>
+<text class="tg infer" x="39" y="994">INFERRED · TO CONFIRM</text>
+<text class="pn" x="39" y="1014">09_unique_authors.py</text>
+<text class="ds" x="39" y="1032">script not found; rules rewritten</text>
+<text class="td" x="39" y="1050">→ confirm (over 99% match)</text>
+<rect class="n kept" x="25" y="1092" width="270" height="89" rx="7"/>
+<text class="tg kept" x="39" y="1112">KEPT FROM NOVEMBER</text>
+<text class="pn" x="39" y="1132">10_first_gender.py</text>
+<text class="ds" x="39" y="1150">first gender run (GPU), merged</text>
+<text class="td" x="39" y="1168">→ decide: keep it or drop it</text>
+<rect class="n infer" x="25" y="1210" width="270" height="89" rx="7"/>
+<text class="tg infer" x="39" y="1230">INFERRED · TO CONFIRM</text>
+<text class="pn" x="39" y="1250">11_affiliations.py</text>
+<text class="ds" x="39" y="1268">2 rules guessed from the tables</text>
+<text class="td" x="39" y="1286">→ confirm main institution, flag</text>
+<rect class="n notyet" x="25" y="1328" width="270" height="89" rx="7"/>
+<text class="tg notyet" x="39" y="1348">NOT REPRODUCED YET</text>
+<text class="pn" x="39" y="1368">exploratory_analysis/</text>
+<text class="ds" x="39" y="1386">30 figures</text>
+<text class="td" x="39" y="1404">→ reproduce</text>
+<rect class="n notyet" x="25" y="1446" width="270" height="89" rx="7"/>
+<text class="tg notyet" x="39" y="1466">NOT REPRODUCED YET</text>
+<text class="pn" x="39" y="1486">plots_careers.py</text>
+<text class="ds" x="39" y="1504">14 figures (author_careers)</text>
+<text class="td" x="39" y="1522">→ reproduce</text>
+<rect class="n notyet" x="25" y="1564" width="270" height="89" rx="7"/>
+<text class="tg notyet" x="39" y="1584">NOT REPRODUCED YET</text>
+<text class="pn" x="39" y="1604">node_gender.py</text>
+<text class="ds" x="39" y="1622">5 figures (institution_gender)</text>
+<text class="td" x="39" y="1640">→ reproduce after the Nodes</text>
+<rect class="n infer" x="315" y="384" width="270" height="89" rx="7"/>
+<text class="tg infer" x="329" y="404">ORIGIN UNKNOWN · TO INFER</text>
+<text class="pn" x="329" y="424">1,326 version (def_inputs/)</text>
+<text class="ds" x="329" y="442">copy saved after step 4</text>
+<text class="td" x="329" y="460">→ infer who made it, or drop it</text>
+<rect class="n infer" x="315" y="502" width="270" height="89" rx="7"/>
+<text class="tg infer" x="329" y="522">ORIGIN UNKNOWN · TO INFER</text>
+<text class="pn" x="329" y="542">1,331 version (BIP! table)</text>
+<text class="ds" x="329" y="560">1,326 + 5 of the 6 hand works</text>
+<text class="td" x="329" y="578">→ infer who made it, or drop it</text>
+<rect class="n redo" x="315" y="974" width="270" height="89" rx="7"/>
+<text class="tg redo" x="329" y="994">REDO ON ONE VERSION</text>
+<text class="pn" x="329" y="1014">dedup_elixir_authors.py</text>
+<text class="ds" x="329" y="1032">persons 1,332, countries 1,326</text>
+<text class="td" x="329" y="1050">→ rerun on one version</text>
+<rect class="n redo" x="315" y="1092" width="270" height="89" rx="7"/>
+<text class="tg redo" x="329" y="1112">REDO ON ONE VERSION</text>
+<text class="pn" x="329" y="1132">gender run 2 (infer_gender.py)</text>
+<text class="ds" x="329" y="1150">on that mixed table; MN5 GPUs</text>
+<text class="td" x="329" y="1168">→ rerun on one version (GPUs)</text>
+<rect class="n redo" x="315" y="1210" width="270" height="89" rx="7"/>
+<text class="tg redo" x="329" y="1230">REDO ON ONE VERSION</text>
+<text class="pn" x="329" y="1250">14 · authors_gender.py</text>
+<text class="ds" x="329" y="1268">gender onto 1,326 authorships</text>
+<text class="td" x="329" y="1286">→ rerun on one version</text>
+<rect class="n redo" x="315" y="1328" width="270" height="89" rx="7"/>
+<text class="tg redo" x="329" y="1348">REDO ON ONE VERSION</text>
+<text class="pn" x="329" y="1368">orcid_check.py, author_works.py</text>
+<text class="ds" x="329" y="1386">persons picked from step 14</text>
+<text class="td" x="329" y="1404">→ redo for the new persons (days)</text>
+<rect class="n redo" x="315" y="1446" width="270" height="89" rx="7"/>
+<text class="tg redo" x="329" y="1466">REDO ON ONE VERSION</text>
+<text class="pn" x="329" y="1486">15 · career_indicators.py</text>
+<text class="ds" x="329" y="1504">reads the downloads and run 2</text>
+<text class="td" x="329" y="1522">→ rerun after the downloads</text>
+<rect class="n redo" x="315" y="1564" width="270" height="89" rx="7"/>
+<text class="tg redo" x="329" y="1584">REDO ON ONE VERSION</text>
+<text class="pn" x="329" y="1604">16 · career_trajectories.py</text>
+<text class="ds" x="329" y="1622">reads steps 14 and 15</text>
+<text class="td" x="329" y="1640">→ rerun: slide figure 1</text>
+<rect class="n redo" x="605" y="384" width="270" height="89" rx="7"/>
+<text class="tg redo" x="619" y="404">REDO ON ONE VERSION</text>
+<text class="pn" x="619" y="424">12 · openalex_bip.py</text>
+<text class="ds" x="619" y="442">BIP! on the 1,326 works table</text>
+<text class="td" x="619" y="460">→ rerun on one version</text>
+<rect class="n redo" x="605" y="1210" width="270" height="89" rx="7"/>
+<text class="tg redo" x="619" y="1230">REDO ON ONE VERSION</text>
+<text class="pn" x="619" y="1250">17 · the 6 topic scripts</text>
+<text class="ds" x="619" y="1268">1,331 BIP! table, duplicates kept</text>
+<text class="td" x="619" y="1286">→ rerun: slide figures 2–4</text>
+<rect class="n hand" x="895" y="856" width="270" height="89" rx="7"/>
+<text class="tg hand" x="909" y="876">BY HAND · TO DO</text>
+<text class="pn" x="909" y="896">manual_authors_for_genderize.csv</text>
+<text class="ds" x="909" y="914">51 authors typed in, 10 Nov</text>
+<text class="td" x="909" y="932">→ find out whether it was used</text>
+<rect class="n notyet" x="895" y="974" width="270" height="89" rx="7"/>
+<text class="tg notyet" x="909" y="994">NOT REPRODUCED YET</text>
+<text class="pn" x="909" y="1014">calc_acad_age.py</text>
+<text class="ds" x="909" y="1032">output kept as input (step 17)</text>
+<text class="td" x="909" y="1050">→ reproduce (OpenAlex per author)</text>
+<rect class="n kept" x="895" y="1092" width="270" height="89" rx="7"/>
+<text class="tg kept" x="909" y="1112">KEPT FROM NOVEMBER</text>
+<text class="pn" x="909" y="1132">gender run 1</text>
+<text class="ds" x="909" y="1150">its input file was overwritten</text>
+<text class="td" x="909" y="1168">→ cannot be remade</text>
+<rect class="n redo" x="895" y="1210" width="270" height="89" rx="7"/>
+<text class="tg redo" x="909" y="1230">REDO ON ONE VERSION</text>
+<text class="pn" x="909" y="1250">link_gender_to_authorships.py</text>
+<text class="ds" x="909" y="1268">second linker; output not used</text>
+<text class="td" x="909" y="1286">→ decide: one linker only</text>
+<rect class="n hand" x="895" y="1328" width="270" height="89" rx="7"/>
+<text class="tg hand" x="909" y="1348">BY HAND · TO DO</text>
+<text class="pn" x="909" y="1368">review_gender.tsv</text>
+<text class="ds" x="909" y="1386">233 persons, never checked</text>
+<text class="td" x="909" y="1404">→ check by hand and record</text>
+<rect class="n notyet" x="895" y="1446" width="270" height="89" rx="7"/>
+<text class="tg notyet" x="909" y="1466">NOT REPRODUCED YET</text>
+<text class="pn" x="909" y="1486">Nodes notebooks 01–04 (Drive)</text>
+<text class="ds" x="909" y="1504">22,194-row authors table, graph</text>
+<text class="td" x="909" y="1522">→ reproduce: the slide’s 52%</text>
+<rect class="n slide" x="315" y="1682" width="850" height="89" rx="7"/>
+<text class="tg slide" x="329" y="1702">THE SLIDE</text>
+<text class="pn" x="329" y="1722">BHEU26_P29_slide.pptx</text>
+<text class="ds" x="329" y="1740">Figure 1 from step 16; figures 2–4 from step 17; “52% of authors linked to a Node” from the Nodes notebooks.</text>
+<text class="td" x="329" y="1758">“≈96% accuracy” is not traced yet.</text>
+</svg>
+      </div>
+      <figcaption>Arrows show which process feeds which. Left: steps 1 to 11, which build the tables. Middle: the two versions that branch off after steps 4 and 5, and the gender and career processes behind slide figure 1. Right: the topic analysis (slide figures 2–4) and the processes around it. Each box says how it is now and, after the arrow, what it needs.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Step by step</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Step</th><th>Process</th><th>Mark</th><th>How it is now</th><th>What it needs</th></tr></thead>
+      <tbody>
+<tr><td>1</td><td class="nw"><code>01_fine_papers.py</code></td><td><span class="chip infer">Inferred: confirm</span></td><td>Script not found; rewritten. Output identical to November.</td><td>Confirm the rule (Fine / Probably Fine; clean identifiers).</td></tr>
+<tr><td>2</td><td class="nw"><code>02_openalex.py</code></td><td><span class="chip asis">As is</span></td><td>The November <code>fetch_openalex.py</code>, unchanged.</td><td>Nothing. OpenAlex itself has changed since November.</td></tr>
+<tr><td>3</td><td class="nw"><code>03_lookups.py</code></td><td><span class="chip infer">Inferred: confirm</span></td><td>Script not found; rule read from the <code>match_method</code> labels. Finds again all 47 November DOI lookups.</td><td>Confirm the rule. Today step 2 misses only 52 papers, and none needs the PMCID lookup.</td></tr>
+<tr><td>4</td><td class="nw"><code>04_full_authors.py</code></td><td><span class="chip infer">Inferred: confirm</span></td><td>Script not found; rewritten: papers whose author list was cut at 100 are asked again.</td><td>Confirm the full author lists.</td></tr>
+<tr><td>5</td><td class="nw"><code>05_hand_papers.py</code></td><td><span class="chip hand">By hand: recorded</span></td><td>A person resolved 5 sheet rows into 6 works and typed in 51 authors. Recorded now in <code>curation/</code>.</td><td>Check <code>curation/</code> once.</td></tr>
+<tr><td>6</td><td class="nw"><code>06_orcids.py</code></td><td><span class="chip hand">By hand: to do</span></td><td>Rule inferred (IDs from ORCIDs). The hand fixes of wrong IDs were not recorded.</td><td>Redo the fixes by hand, and record each one.</td></tr>
+<tr><td>7</td><td class="nw"><code>07_preprints.py</code></td><td><span class="chip infer">Inferred: confirm</span></td><td>Script not found; rule inferred; the 2 hand corrections became a rule. 1,331 of 1,332 rows match.</td><td>Confirm the rule.</td></tr>
+<tr><td>8</td><td class="nw"><code>08_final_tables.py</code></td><td><span class="chip infer">Inferred: confirm</span></td><td>Script not found; the 44 extra columns rebuilt from OpenAlex records; duplicates identical.</td><td>Confirm the duplicates rule (59 flagged).</td></tr>
+<tr><td>9</td><td class="nw"><code>09_unique_authors.py</code></td><td><span class="chip infer">Inferred: confirm</span></td><td>Script not found; rules inferred. Over 99% of values match.</td><td>Confirm the name-splitting and first-name rules.</td></tr>
+<tr><td>10</td><td class="nw"><code>10_first_gender.py</code></td><td><span class="chip kept">Kept from November</span></td><td>The first gender run (Drive tool, GPU) is a November output; the merge is inferred.</td><td>Decide whether to keep a first run at all, next to gender run 2.</td></tr>
+<tr><td>11</td><td class="nw"><code>11_affiliations.py</code></td><td><span class="chip infer">Inferred: confirm</span></td><td>Script not found; two rules guessed: the main institution and the merged-profile flag.</td><td>Confirm the two guessed rules.</td></tr>
+<tr><td>—</td><td class="nw">1,326 version (<code>def_inputs/</code>)</td><td><span class="chip infer">Origin unknown: infer</span></td><td>A copy of the tables saved after step 4. The script that made it was not found.</td><td>Infer how it was made, or drop it.</td></tr>
+<tr><td>—</td><td class="nw">1,331 version (BIP! table)</td><td><span class="chip infer">Origin unknown: infer</span></td><td>The 1,326 version plus 5 of the 6 hand works, with BIP! values. Who made it, and when, is not recorded.</td><td>Infer how it was made, or drop it.</td></tr>
+<tr><td>12</td><td class="nw"><code>openalex_bip.py</code></td><td><span class="chip redo">Redo on one version</span></td><td>November script, unchanged; reads the 1,326 works table.</td><td>Rerun on the chosen tables.</td></tr>
+<tr><td>13</td><td class="nw"><code>dedup_elixir_authors.py</code></td><td><span class="chip redo">Redo on one version</span></td><td>November script, unchanged; persons from the 1,332 version, countries from the 1,326 version.</td><td>Rerun on the chosen tables.</td></tr>
+<tr><td>—</td><td class="nw">gender run 2 (<code>infer_gender.py</code>)</td><td><span class="chip redo">Redo on one version</span></td><td>November output kept as input (MN5 GPUs); inferred on the table above.</td><td>Rerun on the new persons (needs the GPUs of MN5).</td></tr>
+<tr><td>—</td><td class="nw">gender run 1</td><td><span class="chip kept">Kept from November</span></td><td>November output; its input file was overwritten the same night.</td><td>Cannot be remade. Only used for the review list.</td></tr>
+<tr><td>13</td><td class="nw"><code>link_gender_to_authorships.py</code></td><td><span class="chip redo">Redo on one version</span></td><td>November script, unchanged; a second linker of gender to authorships, on the 1,326 version. Its output was not used.</td><td>Decide on one linker (this one or step 14).</td></tr>
+<tr><td>13</td><td class="nw"><code>review_gender.tsv</code></td><td><span class="chip hand">By hand: to do</span></td><td>233 persons whose gender differs between runs 1 and 2. Never checked.</td><td>Check by hand, and record each decision.</td></tr>
+<tr><td>13</td><td class="nw"><code>manual_authors_for_genderize.csv</code></td><td><span class="chip hand">By hand: to do</span></td><td>The 51 hand authors typed in for the gender tool (10 Nov). No script reads it.</td><td>Find out whether it was used.</td></tr>
+<tr><td>14</td><td class="nw"><code>authors_gender.py</code></td><td><span class="chip redo">Redo on one version</span></td><td>November script, unchanged; puts gender run 2 on the 22,091 authorships of the 1,326 version.</td><td>Rerun on the chosen tables.</td></tr>
+<tr><td>—</td><td class="nw"><code>orcid_check.py, author_works.py</code></td><td><span class="chip redo">Redo on one version</span></td><td>November downloads kept as input; persons picked from the output of step 14.</td><td>Download again for the new first, last and corresponding authors (days of OpenAlex budget).</td></tr>
+<tr><td>15</td><td class="nw"><code>career_indicators.py</code></td><td><span class="chip redo">Redo on one version</span></td><td>November script, unchanged; reads the downloads and gender run 2.</td><td>Rerun after the downloads.</td></tr>
+<tr><td>16</td><td class="nw"><code>career_trajectories.py</code></td><td><span class="chip redo">Redo on one version</span></td><td>November scripts, unchanged; slide figure 1.</td><td>Rerun after steps 14 and 15.</td></tr>
+<tr><td>17</td><td class="nw">the 6 topic scripts</td><td><span class="chip redo">Redo on one version</span></td><td>November scripts, unchanged; read the 1,331 BIP! table, duplicates kept; slide figures 2–4.</td><td>Rerun on the chosen tables.</td></tr>
+<tr><td>—</td><td class="nw"><code>calc_acad_age.py</code></td><td><span class="chip notyet">Not reproduced yet</span></td><td>Its November output (<code>elixir_authors_academic_age.csv</code>) is an input of step 17.</td><td>Reproduce (one OpenAlex query per author).</td></tr>
+<tr><td>—</td><td class="nw">Nodes notebooks 01–04 (Drive)</td><td><span class="chip notyet">Not reproduced yet</span></td><td>Read <code>graph.sqlite</code> and a fourth authors table of 22,194 rows: the 1,326 version plus the 51 hand authorships, entered twice. Give the slide’s 52%.</td><td>Reproduce as scripts.</td></tr>
+<tr><td>—</td><td class="nw"><code>node_gender.py</code></td><td><span class="chip notyet">Not reproduced yet</span></td><td>5 figures (<code>institution_gender/</code>).</td><td>Reproduce after the Nodes.</td></tr>
+<tr><td>—</td><td class="nw"><code>exploratory_analysis/</code></td><td><span class="chip notyet">Not reproduced yet</span></td><td>30 figures.</td><td>Reproduce.</td></tr>
+<tr><td>—</td><td class="nw"><code>plots_careers.py</code></td><td><span class="chip notyet">Not reproduced yet</span></td><td>14 figures (<code>author_careers/</code>).</td><td>Reproduce.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>A possible order</h2>
+    <ol class="prose">
+      <li>Decide on which tables everything is built, and whether duplicate papers stay out.</li>
+      <li>Confirm the inferred rules of steps 1, 3, 4, 7, 8, 9 and 11.</li>
+      <li>Hand work: redo and record the ID fixes of step 6; check and record the 233 persons of the review list.</li>
+      <li>Gender: one dedup, one gender run (MN5 GPUs), one linker.</li>
+      <li>Download the publication lists of the new first, last and corresponding authors.</li>
+      <li>Run steps 12, 15, 16 and 17 again on those tables.</li>
+      <li>Reproduce the rest: academic age, the Nodes notebooks, <code>node_gender.py</code>, the exploratory analysis, <code>plots_careers.py</code>.</li>
+    </ol>
+  </section>
+</main>

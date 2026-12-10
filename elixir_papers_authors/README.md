@@ -10,6 +10,7 @@ version of the tables), it is reproduced, and said so.
 
 - **All the November steps, their queries and what was done by hand:** [steps.md](steps.md)
 - **Which data each process read and wrote (the three versions of the tables), and what reached the slide:** [lineage.html](lineage.html)
+- **Which steps to redo, which were inferred, and what is still by hand or not reproduced:** [redo_map.html](redo_map.html)
 
 Run the commands from this folder (`elixir_papers_authors/`).
 
