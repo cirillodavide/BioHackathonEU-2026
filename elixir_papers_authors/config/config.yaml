@@ -1,0 +1,4 @@
+# Settings of the steps of elixir_papers_authors/. Paths are in scripts/common.py.
+
+fine_papers:
+  status: Fine/Probably Fine       # the rows of the ELIXIR sheet the on-site team kept

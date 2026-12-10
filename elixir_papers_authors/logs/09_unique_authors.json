@@ -1,0 +1,9 @@
+{
+  "step": "09_unique_authors",
+  "date": "2026-12-10T09:03:38",
+  "rows": 11679,
+  "with_openalex_id": 11269,
+  "names_without_id": 410,
+  "first_names_recovered": 118,
+  "not_persons": 16
+}

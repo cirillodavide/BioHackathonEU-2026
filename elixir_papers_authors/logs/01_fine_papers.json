@@ -1,0 +1,11 @@
+{
+  "step": "01_fine_papers",
+  "date": "2026-12-10T10:32:21",
+  "sheet_rows": 2918,
+  "rows_kept": 1331,
+  "with_doi": 1262,
+  "with_pmid": 1130,
+  "with_pmcid": 46,
+  "with_ppr_id": 153,
+  "without_any_identifier": 0
+}

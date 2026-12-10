@@ -1,0 +1,9 @@
+{
+  "step": "03_lookups",
+  "date": "2026-12-10T08:53:02",
+  "rows_asked": 52,
+  "found_by_doi": 49,
+  "found_by_pmcid": 0,
+  "still_unmatched": 3,
+  "authorships": 951
+}

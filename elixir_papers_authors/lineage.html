@@ -1,0 +1,667 @@
+<title>P29 November Lineage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;600;700&display=swap">
+<style>
+:root {
+  --ground: #f4f6f5; --surface: #ffffff; --ink: #1b2320; --muted: #56625d; --line: #c6cfca; --soft: #eef1ef;
+  --script: #e3e8e5;
+  --v1326: #2b5c9c; --v1326-tint: #e8eff9;
+  --v1331: #8a3a8e; --v1331-tint: #f6eaf6;
+  --v1332: #16756b; --v1332-tint: #e3f2ef;
+  --hand: #8f5a00; --hand-tint: #fcf0d8;
+  --sans: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ground: #121614; --surface: #1a201d; --ink: #e2e8e4; --muted: #a2ada8; --line: #3b4540; --soft: #222a26;
+    --script: #2a322e;
+    --v1326: #8fb8ee; --v1326-tint: #1b2738; --v1331: #d9a0dc; --v1331-tint: #2f2032;
+    --v1332: #7fd0c3; --v1332-tint: #16302c; --hand: #f0bd5e; --hand-tint: #362a12;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #121614; --surface: #1a201d; --ink: #e2e8e4; --muted: #a2ada8; --line: #3b4540; --soft: #222a26;
+  --script: #2a322e;
+  --v1326: #8fb8ee; --v1326-tint: #1b2738; --v1331: #d9a0dc; --v1331-tint: #2f2032;
+  --v1332: #7fd0c3; --v1332-tint: #16302c; --hand: #f0bd5e; --hand-tint: #362a12;
+}
+body { background: var(--ground); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6;
+       padding-inline: 20px; padding-block: 36px 64px; }
+main { max-width: 1180px; margin-inline: auto; display: grid; gap: 48px; }
+.prose { max-width: 74ch; }
+h1 { font-size: 29px; line-height: 1.2; margin: 0 0 10px; text-wrap: balance; letter-spacing: -0.01em; }
+h2 { font-size: 21px; line-height: 1.3; margin: 0 0 8px; text-wrap: balance; }
+h3 { font-size: 17px; margin: 22px 0 8px; }
+p { margin: 0 0 12px; }
+ul { margin: 0; padding-left: 22px; }
+li { margin-bottom: 8px; }
+.muted { color: var(--muted); }
+code { font-family: var(--mono); font-size: 0.86em; background: var(--soft); padding: 1px 4px; border-radius: 3px; overflow-wrap: anywhere; }
+td.nw code { white-space: nowrap; overflow-wrap: normal; }
+.eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 8px; }
+.summary { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px 24px; max-width: 86ch; }
+.summary li:last-child { margin-bottom: 0; }
+.v { font-weight: 700; white-space: nowrap; }
+.v.v1326 { color: var(--v1326); } .v.v1331 { color: var(--v1331); } .v.v1332 { color: var(--v1332); }
+
+.legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px 24px; font-size: 14px;
+          background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; }
+.legend div { display: flex; gap: 10px; align-items: flex-start; }
+.sw { flex: none; width: 30px; height: 18px; border-radius: 4px; border: 2px solid var(--line); background: var(--surface); margin-top: 3px; }
+.sw.script { background: var(--script); border-color: var(--ink); }
+.sw.v1326 { background: var(--v1326-tint); border-color: var(--v1326); }
+.sw.v1331 { background: var(--v1331-tint); border-color: var(--v1331); }
+.sw.v1332 { background: var(--v1332-tint); border-color: var(--v1332); }
+.sw.hand { background: var(--hand-tint); border-color: var(--hand); }
+.sw.kept { border-style: dashed; border-color: var(--muted); }
+.sw.unused { border-style: dotted; background: var(--ground); }
+.sw.slide { background: var(--soft); border-color: var(--ink); border-width: 3px; }
+
+figure { margin: 0; }
+.diagram { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+.diagram svg { display: block; width: 100%; min-width: 940px; height: auto; }
+figcaption { font-size: 14.5px; color: var(--muted); margin-top: 10px; max-width: 86ch; }
+
+.n { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+.n.script { fill: var(--script); stroke: var(--ink); }
+.n.v1326 { fill: var(--v1326-tint); stroke: var(--v1326); stroke-width: 2; }
+.n.v1331 { fill: var(--v1331-tint); stroke: var(--v1331); stroke-width: 2; }
+.n.v1332 { fill: var(--v1332-tint); stroke: var(--v1332); stroke-width: 2; }
+.n.hand { fill: var(--hand-tint); stroke: var(--hand); }
+.n.kept { stroke: var(--muted); stroke-dasharray: 7 4; }
+.n.unused { fill: var(--ground); stroke-dasharray: 2 4; }
+.n.slide { fill: var(--soft); stroke: var(--ink); stroke-width: 2.5; }
+.tg { font: 600 11px var(--sans); letter-spacing: 0.04em; fill: var(--muted); }
+.tg.v1326 { fill: var(--v1326); } .tg.v1331 { fill: var(--v1331); } .tg.v1332 { fill: var(--v1332); } .tg.hand { fill: var(--hand); }
+.fn { font: 600 11.5px var(--mono); fill: var(--ink); }
+.dr { font: 400 11px var(--mono); fill: var(--muted); }
+.ds { font: 400 12px var(--sans); fill: var(--ink); }
+.sn { font: 700 12.5px var(--mono); fill: var(--ink); }
+.q { font: italic 400 12.5px var(--sans); fill: var(--ink); }
+.ft { font: 600 11.5px var(--sans); fill: var(--muted); }
+.ft.yes { fill: var(--ink); }
+.e { fill: none; stroke: var(--muted); stroke-width: 1.6; }
+.e.v1326 { stroke: var(--v1326); stroke-width: 2.2; } .e.v1331 { stroke: var(--v1331); stroke-width: 2.2; }
+.e.v1332 { stroke: var(--v1332); stroke-width: 2.2; } .e.hand { stroke: var(--hand); }
+.e.note { stroke-dasharray: 3 3; }
+.mk { fill: var(--muted); } .mk.v1326 { fill: var(--v1326); } .mk.v1331 { fill: var(--v1331); }
+.mk.v1332 { fill: var(--v1332); } .mk.hand { fill: var(--hand); }
+.el { font: 600 11.5px var(--sans); fill: var(--muted); paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; }
+.el.v1326 { fill: var(--v1326); } .el.v1331 { fill: var(--v1331); } .el.v1332 { fill: var(--v1332); }
+
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 600; white-space: nowrap; }
+.chip { display: inline-block; font-size: 13px; padding: 1px 9px; border-radius: 10px; border: 1px solid var(--line); white-space: nowrap; }
+.chip.same { color: var(--ink); border-color: var(--ink); background: var(--soft); }
+.chip.near { color: var(--muted); }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 18px; margin: 0; max-width: 96ch; }
+dt { font-weight: 600; }
+dd { margin: 0; }
+@media (max-width: 640px) { dl { grid-template-columns: 1fr; } dd { margin-bottom: 8px; } }
+</style>
+
+<main>
+  <header class="prose">
+    <div class="eyebrow">Project 29 · BioHackathon Europe 2026 · status on 10 December 2026</div>
+    <h1>Project 29 in November: which data each process read</h1>
+    <p class="muted">This page traces the data and the processes behind the November results: for every script, the files it read and the files it wrote. Three versions of the ELIXIR works and authors tables were in use at the same time. Each has its own colour, so you can follow which version reached which result. None of them is taken here as the correct one. The processes behind the project slide are kept apart from the ones whose results were not used for it.</p>
+  </header>
+
+  <section class="summary">
+    <h2>In short</h2>
+    <ul>
+      <li>The versions are named by their number of papers: <span class="v v1326">1,326</span>, <span class="v v1331">1,331</span> and <span class="v v1332">1,332</span>. They differ in which papers they hold and which columns they have (table below).</li>
+      <li>The slide has four figures. The career figure read the authorships of the <span class="v v1326">1,326 version</span>. The three topic figures read the papers of the <span class="v v1331">1,331 version</span>. No process behind the slide read the works or authors table of the <span class="v v1332">1,332 version</span>.</li>
+      <li>The gender in all four figures is <b>gender run 2</b>. It was inferred on persons taken from <code>elixir_unique_authors.csv</code> (<span class="v v1332">1,332 version</span>), with countries taken from the <span class="v v1326">1,326 version</span>.</li>
+      <li>Work was done by hand in steps 5, 6, 7 and 13 (section 8). The 6 works completed by hand in step 5 are not in the 1,326 version; 5 of them are in the 1,331 version.</li>
+      <li>58 of the 59 papers that the 1,332 version flags as duplicates are also in the 1,326 and 1,331 versions, and none of the processes behind the slide drops them.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>The three versions of the tables</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Version</th><th>Files</th><th>Size</th><th>What it holds</th><th>Where its copies are</th></tr></thead>
+      <tbody>
+        <tr><td><span class="v v1326">1,326</span></td><td class="nw"><code>elixir_works_metadata_openalex.csv</code><br><code>elixir_all_authors_openalex.csv</code></td><td>1,326 papers × 48 columns<br>22,091 authorships × 18 columns</td><td>The papers and authors found in OpenAlex (steps 2–4). None of the columns that steps 5–8 add: no works completed by hand, no <code>orcid_source</code>, no <code>is_preprint</code>, no <code>keep_for_index</code>.</td><td>Four identical copies (same md5): the group repo on the laptop, MN5 <code>def_inputs/</code>, MN5 scratch <code>inputs/</code>, the authors-gender worktree.</td></tr>
+        <tr><td><span class="v v1331">1,331</span></td><td class="nw"><code>elixir_works_metadata_openalex_bip.csv</code><br>(its works table without BIP!<br>was not kept)</td><td>1,331 papers × 64 columns</td><td>The 1,326 version plus 5 of the 6 works completed by hand (not row 544), with the BIP! columns that <code>openalex_bip.py</code> adds, in the same order. Who made it, and when, is not recorded.</td><td><code>topic_analysis/data/</code> (team repo, branch <code>topics-comparison</code>).</td></tr>
+        <tr><td><span class="v v1332">1,332</span></td><td class="nw"><code>elixir_works_metadata_openalex.csv</code><br><code>elixir_all_authors_openalex.csv</code><br><code>elixir_unique_authors.csv</code><br>3 affiliation tables</td><td>1,332 × 69<br>22,142 × 29<br>11,852 authors</td><td>Everything steps 1–11 make: the 6 works completed by hand, <code>orcid_source</code>, preprints, 59 duplicates flagged (<code>keep_for_index = no</code>), the first gender run, affiliations.</td><td>Drive, 10 November.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>How to read the diagrams</h2>
+    <p class="muted prose">Read each diagram from top to bottom. An arrow goes from a file to the script that reads it, or from a script to the file it writes. The label on an arrow says what the script takes from that file. The colour of a box or arrow says which version of the tables the data comes from.</p>
+    <div class="legend">
+      <div><i class="sw script"></i><span>A script (a process). The step number is that of the reproduction.</span></div>
+      <div><i class="sw v1326"></i><span>Data of the 1,326 version.</span></div>
+      <div><i class="sw v1331"></i><span>Data of the 1,331 version.</span></div>
+      <div><i class="sw v1332"></i><span>Data of the 1,332 version.</span></div>
+      <div><i class="sw"></i><span>Other data: the sheet, intermediate files.</span></div>
+      <div><i class="sw kept"></i><span>Made in November by a process that cannot be rerun here (MN5 GPUs, days of downloads); the November file is an input.</span></div>
+      <div><i class="sw hand"></i><span>Done by hand.</span></div>
+      <div><i class="sw unused"></i><span>Made, but not read by any process behind the slide.</span></div>
+      <div><i class="sw slide"></i><span>A figure on the slide.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>1. Slide figure “Women become senior authors later” (career trajectories)</h2>
+    <figure>
+      <div class="diagram">
+<svg viewBox="0 0 1190 1492" role="img" aria-label="Career figure. elixir_unique_authors.csv (1,332 version) and the 1,326-version authors table go into dedup_elixir_authors.py, then gender run 2. authors_gender.py puts that gender on the 22,091 authorships of the 1,326 version. The November downloads chose their persons from that table. career_indicators.py and career_trajectories.py make the slide figure.">
+<defs><marker id="d1-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="mk n" d="M0,0 L10,5 L0,10 z"/></marker><marker id="d1-v1326" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="mk v1326" d="M0,0 L10,5 L0,10 z"/></marker><marker id="d1-v1331" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="mk v1331" d="M0,0 L10,5 L0,10 z"/></marker><marker id="d1-v1332" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="mk v1332" d="M0,0 L10,5 L0,10 z"/></marker><marker id="d1-hand" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="mk hand" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<polyline class="e v1332" points="210,100 210,148" marker-end="url(#d1-v1332)"/>
+<text class="el v1332" x="220" y="130" text-anchor="start">names</text>
+<polyline class="e v1326" points="880,100 880,175 390,175" marker-end="url(#d1-v1326)"/>
+<text class="el v1326" x="600" y="168" text-anchor="middle">countries</text>
+<polyline class="e v1326" points="1060,100 1060,600" marker-end="url(#d1-v1326)"/>
+<text class="el v1326" x="1050" y="350" text-anchor="end">authorships</text>
+<polyline class="e " points="210,203 210,251" marker-end="url(#d1-n)"/>
+<polyline class="e " points="210,321 210,369" marker-end="url(#d1-n)"/>
+<text class="el " x="220" y="351" text-anchor="start">names and countries</text>
+<polyline class="e " points="210,424 210,472" marker-end="url(#d1-n)"/>
+<polyline class="e hand note" points="415,507 390,507"/>
+<polyline class="e " points="300,542 300,570 900,570 900,600" marker-end="url(#d1-n)"/>
+<text class="el " x="600" y="563" text-anchor="middle">gender of each person</text>
+<polyline class="e " points="970,655 970,703" marker-end="url(#d1-n)"/>
+<polyline class="e v1326" points="880,773 880,858 775,858" marker-end="url(#d1-v1326)"/>
+<text class="el v1326" x="870" y="799" text-anchor="end">who is first, last or corresponding</text>
+<polyline class="e " points="210,542 210,858 415,858" marker-end="url(#d1-n)"/>
+<text class="el " x="220" y="798" text-anchor="start">persons</text>
+<polyline class="e " points="500,886 500,910 290,910 290,934" marker-end="url(#d1-n)"/>
+<polyline class="e " points="595,886 595,934" marker-end="url(#d1-n)"/>
+<polyline class="e " points="210,1004 210,1052" marker-end="url(#d1-n)"/>
+<polyline class="e " points="500,1004 500,1079 390,1079" marker-end="url(#d1-n)"/>
+<text class="el " x="510" y="1030" text-anchor="start">works</text>
+<polyline class="e " points="30,507 14,507 14,1079 30,1079" marker-end="url(#d1-n)"/>
+<text class="el " x="20" y="1042" text-anchor="start">gender</text>
+<polyline class="e " points="210,1107 210,1155" marker-end="url(#d1-n)"/>
+<polyline class="e " points="210,1225 210,1300 415,1300" marker-end="url(#d1-n)"/>
+<polyline class="e " points="700,1004 700,1273" marker-end="url(#d1-n)"/>
+<text class="el " x="710" y="1253" text-anchor="start">works</text>
+<polyline class="e v1326" points="1060,773 1060,1300 775,1300" marker-end="url(#d1-v1326)"/>
+<text class="el v1326" x="1050" y="1260" text-anchor="end">authorships with gender</text>
+<polyline class="e " points="595,1328 595,1376" marker-end="url(#d1-n)"/>
+<rect class="n v1332" x="30" y="30" width="360" height="70" rx="7"/>
+<text class="tg v1332" x="44" y="50">1,332 VERSION · DRIVE, 10 NOV</text>
+<text class="fn" x="44" y="69">elixir_unique_authors.csv</text>
+<text class="ds" x="44" y="87">11,852 authors, one row each</text>
+<rect class="n v1326" x="800" y="30" width="360" height="70" rx="7"/>
+<text class="tg v1326" x="814" y="50">1,326 VERSION · def_inputs/</text>
+<text class="fn" x="814" y="69">elixir_all_authors_openalex.csv</text>
+<text class="ds" x="814" y="87">22,091 authorships × 18 columns</text>
+<rect class="n script" x="30" y="148" width="360" height="55" rx="7"/>
+<text class="sn" x="44" y="172">dedup_elixir_authors.py</text>
+<text class="ds" x="44" y="190">step 13 · one row per person</text>
+<rect class="n plain" x="30" y="251" width="360" height="70" rx="7"/>
+<text class="tg" x="44" y="271">STEP 13 OUTPUT · FROM TWO VERSIONS</text>
+<text class="fn" x="44" y="290">elixir_unique_authors_dedup_countries.csv</text>
+<text class="ds" x="44" y="308">11,470 persons: names from 1,332, countries from 1,326</text>
+<rect class="n script" x="30" y="369" width="360" height="55" rx="7"/>
+<text class="sn" x="44" y="393">infer_gender.py (prenomen)</text>
+<text class="ds" x="44" y="411">LLM on MN5 GPUs, 11 Nov · not rerun here</text>
+<rect class="n kept" x="30" y="472" width="360" height="70" rx="7"/>
+<text class="tg" x="44" y="492">GENDER RUN 2 · NOVEMBER OUTPUT, KEPT AS INPUT</text>
+<text class="fn" x="44" y="511">elixir_unique_authors_dedup_countries_gender.tsv</text>
+<text class="ds" x="44" y="529">7,091 male · 4,300 female · 79 not retrievable</text>
+<rect class="n hand" x="415" y="472" width="360" height="69" rx="7"/>
+<text class="tg hand" x="429" y="492">BY HAND · NEVER DONE</text>
+<text class="ds" x="429" y="510">review_gender.tsv lists 233 persons to check:</text>
+<text class="ds" x="429" y="528">their gender differs between runs 1 and 2</text>
+<rect class="n script" x="800" y="600" width="360" height="55" rx="7"/>
+<text class="sn" x="814" y="624">authors_gender.py</text>
+<text class="ds" x="814" y="642">step 14 · gender onto every authorship</text>
+<rect class="n v1326" x="800" y="703" width="360" height="70" rx="7"/>
+<text class="tg v1326" x="814" y="723">STEP 14 OUTPUT · 1,326 VERSION</text>
+<text class="fn" x="814" y="742">elixir_all_authors_openalex_gender.csv</text>
+<text class="ds" x="814" y="760">22,091 authorships, each with a gender</text>
+<rect class="n script" x="415" y="831" width="360" height="55" rx="7"/>
+<text class="sn" x="429" y="855">orcid_check.py, author_works.py</text>
+<text class="ds" x="429" y="873">MN5, 12 Nov · not rerun (days of OpenAlex)</text>
+<rect class="n kept" x="30" y="934" width="360" height="70" rx="7"/>
+<text class="tg" x="44" y="954">NOVEMBER DOWNLOAD · KEPT AS INPUT</text>
+<text class="fn" x="44" y="973">orcid_check_first_last_corresponding.tsv</text>
+<text class="ds" x="44" y="991">their ORCIDs, checked</text>
+<rect class="n kept" x="415" y="934" width="360" height="70" rx="7"/>
+<text class="tg" x="429" y="954">NOVEMBER DOWNLOAD · KEPT AS INPUT</text>
+<text class="fn" x="429" y="973">author_works_first_last_corresponding.tsv.gz</text>
+<text class="ds" x="429" y="991">every work of 1,792 persons</text>
+<rect class="n script" x="30" y="1052" width="360" height="55" rx="7"/>
+<text class="sn" x="44" y="1076">career_indicators.py</text>
+<text class="ds" x="44" y="1094">step 15 · academic age, gaps, positions</text>
+<rect class="n plain" x="30" y="1155" width="360" height="70" rx="7"/>
+<text class="tg" x="44" y="1175">STEP 15 OUTPUT</text>
+<text class="fn" x="44" y="1194">career_indicators_first_last_corresponding.tsv</text>
+<text class="ds" x="44" y="1212">one row per person, 1,792 persons</text>
+<rect class="n script" x="415" y="1273" width="360" height="55" rx="7"/>
+<text class="sn" x="429" y="1297">career_trajectories.py</text>
+<text class="ds" x="429" y="1315">step 16 · career stages, last authorship</text>
+<rect class="n slide" x="415" y="1376" width="360" height="86" rx="7"/>
+<text class="tg" x="429" y="1396">ON THE SLIDE</text>
+<text class="dr" x="429" y="1412">career_trajectories_figures/</text>
+<text class="fn" x="429" y="1431">reaching_last_authorship_first_authors.png</text>
+<text class="q" x="429" y="1449">“Women become senior authors later”</text>
+</svg>
+      </div>
+      <figcaption>Two tables enter at the top: the unique authors of the 1,332 version and the authors table of the 1,326 version. The 1,326 version reaches the figure three ways: the countries used in gender run 2, the authorships that <code>authors_gender.py</code> gives a gender to, and, through that table, the choice of whose publications were downloaded. The other 13 figures and the report of step 16 come from the same processes but are not on the slide.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>2. Slide figures “ELIXIR papers are highly cited”, “Few women lead ELIXIR papers” and “…but papers led by women are cited just as much” (topic analysis)</h2>
+    <figure>
+      <div class="diagram">
+<svg viewBox="0 0 1190 717" role="img" aria-label="Topic figures. The 1,331-version BIP! table and gender run 2 go into attach_first_author_gender.py and compare_topic_gender_bip.py, which make two slide figures. The BIP! table and the November OpenAlex samples go into compare_topic_bip_openalex.py, which makes the third. The 1,332-version works table is in the same folder but no script reads it.">
+<defs><marker id="d2-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="mk n" d="M0,0 L10,5 L0,10 z"/></marker><marker id="d2-v1326" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="mk v1326" d="M0,0 L10,5 L0,10 z"/></marker><marker id="d2-v1331" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="mk v1331" d="M0,0 L10,5 L0,10 z"/></marker><marker id="d2-v1332" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="mk v1332" d="M0,0 L10,5 L0,10 z"/></marker><marker id="d2-hand" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="mk hand" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<polyline class="e " points="210,100 210,267" marker-end="url(#d2-n)"/>
+<text class="el " x="220" y="130" text-anchor="start">gender of each person</text>
+<polyline class="e v1331" points="500,100 500,245 300,245 300,267" marker-end="url(#d2-v1331)"/>
+<text class="el v1331" x="400" y="238" text-anchor="middle">author names</text>
+<polyline class="e v1331" points="680,100 680,245 880,245 880,267" marker-end="url(#d2-v1331)"/>
+<text class="el v1331" x="780" y="238" text-anchor="middle">BIP! values</text>
+<polyline class="e " points="1060,211 1060,267" marker-end="url(#d2-n)"/>
+<polyline class="e " points="210,322 210,370" marker-end="url(#d2-n)"/>
+<polyline class="e v1331" points="210,440 210,488" marker-end="url(#d2-v1331)"/>
+<polyline class="e " points="210,543 210,601" marker-end="url(#d2-n)"/>
+<text class="el " x="220" y="573" text-anchor="start">first author</text>
+<polyline class="e " points="390,515 595,515 595,601" marker-end="url(#d2-n)"/>
+<text class="el " x="605" y="581" text-anchor="start">last author</text>
+<polyline class="e " points="970,322 970,601" marker-end="url(#d2-n)"/>
+<rect class="n kept" x="30" y="30" width="360" height="70" rx="7"/>
+<text class="tg" x="44" y="50">GENDER RUN 2 · SEE DIAGRAM 1</text>
+<text class="fn" x="44" y="69">elixir_unique_authors_dedup_countries_gender.tsv</text>
+<text class="ds" x="44" y="87">11,470 persons with a gender</text>
+<rect class="n v1331" x="415" y="30" width="360" height="70" rx="7"/>
+<text class="tg v1331" x="429" y="50">1,331 VERSION · topic_analysis/data/</text>
+<text class="fn" x="429" y="69">elixir_works_metadata_openalex_bip.csv</text>
+<text class="ds" x="429" y="87">1,331 papers × 64 columns, with BIP! values</text>
+<rect class="n v1332 unused" x="800" y="30" width="360" height="71" rx="7"/>
+<text class="tg v1332" x="814" y="50">1,332 VERSION · topic_analysis/data/</text>
+<text class="fn" x="814" y="69">elixir_works_metadata_openalex.csv</text>
+<text class="ft" x="814" y="88">copied into data/, read by no script</text>
+<rect class="n kept" x="800" y="141" width="360" height="70" rx="7"/>
+<text class="tg" x="814" y="161">NOVEMBER DOWNLOADS · KEPT AS INPUT</text>
+<text class="fn" x="814" y="180">topic_comparison_samples/, cache/</text>
+<text class="ds" x="814" y="198">random OpenAlex papers per topic; BIP! answers</text>
+<rect class="n script" x="30" y="267" width="360" height="55" rx="7"/>
+<text class="sn" x="44" y="291">attach_first_author_gender.py</text>
+<text class="ds" x="44" y="309">step 17 · --role first, --role last</text>
+<rect class="n script" x="800" y="267" width="360" height="55" rx="7"/>
+<text class="sn" x="814" y="291">compare_topic_bip_openalex.py</text>
+<text class="ds" x="814" y="309">step 17 · ELIXIR against OpenAlex samples</text>
+<rect class="n v1331" x="30" y="370" width="360" height="70" rx="7"/>
+<text class="tg v1331" x="44" y="390">STEP 17 OUTPUT · 1,331 VERSION</text>
+<text class="fn" x="44" y="409">elixir_works_with_{first,last}_author_gender.csv</text>
+<text class="ds" x="44" y="427">each paper with its first / last author&#x27;s gender</text>
+<rect class="n script" x="30" y="488" width="360" height="55" rx="7"/>
+<text class="sn" x="44" y="512">compare_topic_gender_bip.py</text>
+<text class="ds" x="44" y="530">step 17 · --top 5, first and last author</text>
+<rect class="n slide" x="30" y="601" width="360" height="86" rx="7"/>
+<text class="tg" x="44" y="621">ON THE SLIDE</text>
+<text class="dr" x="44" y="637">topic_gender_figures/</text>
+<text class="fn" x="44" y="656">bars_pct_cc_top10.png</text>
+<text class="q" x="44" y="674">“…but papers led by women are cited just as much”</text>
+<rect class="n slide" x="415" y="601" width="360" height="86" rx="7"/>
+<text class="tg" x="429" y="621">ON THE SLIDE</text>
+<text class="dr" x="429" y="637">topic_last_author_gender_figures/</text>
+<text class="fn" x="429" y="656">share_by_topic.png</text>
+<text class="q" x="429" y="674">“Few women lead ELIXIR papers”</text>
+<rect class="n slide" x="800" y="601" width="360" height="86" rx="7"/>
+<text class="tg" x="814" y="621">ON THE SLIDE</text>
+<text class="dr" x="814" y="637">topic_comparison_figures/</text>
+<text class="fn" x="814" y="656">forest_pct_cc_top10.png</text>
+<text class="q" x="814" y="674">“ELIXIR papers are highly cited”</text>
+</svg>
+      </div>
+      <figcaption>All three figures start from the BIP! table of the 1,331 version. The first and last author of each paper are taken from its <code>authors</code> column and matched by name to gender run 2. Before the two compare scripts, <code>count_topics.py</code> counts the topics of the same 1,331 papers to pick the 5 most frequent. The works table of the 1,332 version sits in the same <code>data/</code> folder, but no script reads it. The age figures of this analysis (from <code>elixir_authors_academic_age.csv</code>) are not on the slide and are left out.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>3. On which tables the gender was inferred</h2>
+    <p class="muted prose">Gender was inferred three times in November, each time on a different table. Only the third, gender run 2, reached the slide.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Run</th><th>Inferred on</th><th>Tool</th><th>Output</th><th>Where its gender went next</th><th>On the slide?</th></tr></thead>
+      <tbody>
+        <tr><td>First run (before 10 Nov)</td><td>5,626 authorships of 102 OpenAlex papers; the file it ran on is not recorded.</td><td>Drive tool <code>gender_inference-main</code>: name dictionaries, then an LLM when unsure.</td><td><code>p29_openalex_authors_fix_gender.tsv</code></td><td>Merged into <code>elixir_all_authors_openalex.csv</code> of the <span class="v v1332">1,332 version</span> (step 10): gender for the authors of 146 rows only.</td><td>No</td></tr>
+        <tr><td>Gender run 1 (11 Nov, 00:59)</td><td><code>elixir_unique_authors_dedup.csv</code>: the persons of <code>elixir_unique_authors.csv</code> (<span class="v v1332">1,332</span>), names only. It was made by an earlier version of <code>dedup_elixir_authors.py</code>, overwritten that night.</td><td><code>infer_gender.py</code> (prenomen), Qwen3.6-27B on 4 GPUs of MN5.</td><td><code>elixir_unique_authors_dedup_gender.tsv</code></td><td>Only compared with run 2, to list the persons to check (<code>review_gender.tsv</code>).</td><td>No</td></tr>
+        <tr><td>Gender run 2 (11 Nov, 01:59)</td><td><code>elixir_unique_authors_dedup_countries.csv</code>: 11,470 persons of <code>elixir_unique_authors.csv</code> (<span class="v v1332">1,332</span>), with their countries taken from <code>elixir_all_authors_openalex.csv</code> of the <span class="v v1326">1,326 version</span>.</td><td>Same as run 1, with names and countries.</td><td><code>elixir_unique_authors_dedup_countries_gender.tsv</code>: 7,091 male, 4,300 female, 79 not retrievable.</td><td>
+          <ul>
+            <li><code>authors_gender.py</code> (step 14): onto the 22,091 authorships of the <span class="v v1326">1,326 version</span> → career figure.</li>
+            <li><code>career_indicators.py</code> (step 15): read per person.</li>
+            <li><code>attach_first_author_gender.py</code> (step 17): matched by name to the first and last authors of the <span class="v v1331">1,331 version</span> → topic figures.</li>
+            <li><code>link_gender_to_authorships.py</code> (step 13): onto the authorships of the <span class="v v1326">1,326 version</span> again → not used.</li>
+          </ul></td><td>Yes, all four figures</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted prose" style="margin-top:12px">The 51 authors of the works completed by hand were also typed into <code>manual_authors_for_genderize.csv</code> for the gender tool (10 Nov). No script we have reads that file; whether it was run is not known.</p>
+  </section>
+
+  <section>
+    <h2>4. How the tables were built: steps 1 to 11</h2>
+    <p class="muted prose">Left: what came from outside or was done by hand. Middle: the scripts in order; the last line of each says which earlier steps it reads. Right: the files each step writes, and where the 1,326 and 1,331 versions branch off. We place the branches by what the files hold: the 1,326 version has what steps 2 to 4 make and none of the columns of steps 5 to 8; the 1,331 version also has 5 of the 6 works of step 5.</p>
+    <figure>
+      <div class="diagram">
+<svg viewBox="0 0 1120 1793" role="img" aria-label="Steps 1 to 11 in order, with what came from outside or was done by hand on the left and the files each step writes on the right. The 1,326 version branches off after step 4, the 1,331 version after step 5; steps 8 to 11 write the 1,332 version.">
+<defs><marker id="d3-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="mk n" d="M0,0 L10,5 L0,10 z"/></marker><marker id="d3-v1326" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="mk v1326" d="M0,0 L10,5 L0,10 z"/></marker><marker id="d3-v1331" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="mk v1331" d="M0,0 L10,5 L0,10 z"/></marker><marker id="d3-v1332" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="mk v1332" d="M0,0 L10,5 L0,10 z"/></marker><marker id="d3-hand" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path class="mk hand" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<polyline class="e " points="340,66 380,66" marker-end="url(#d3-n)"/>
+<polyline class="e " points="640,66 680,66" marker-end="url(#d3-n)"/>
+<polyline class="e " points="640,179 680,179" marker-end="url(#d3-n)"/>
+<polyline class="e " points="510,103 510,143" marker-end="url(#d3-n)"/>
+<polyline class="e " points="640,292 680,292" marker-end="url(#d3-n)"/>
+<polyline class="e " points="510,216 510,256" marker-end="url(#d3-n)"/>
+<polyline class="e " points="640,405 680,405" marker-end="url(#d3-n)"/>
+<polyline class="e " points="510,329 510,369" marker-end="url(#d3-n)"/>
+<polyline class="e v1326" points="960,439 960,482" marker-end="url(#d3-v1326)"/>
+<polyline class="e hand" points="340,702 380,702" marker-end="url(#d3-hand)"/>
+<polyline class="e " points="640,702 680,702" marker-end="url(#d3-n)"/>
+<polyline class="e " points="510,442 510,666" marker-end="url(#d3-n)"/>
+<polyline class="e v1331" points="960,736 960,811" marker-end="url(#d3-v1331)"/>
+<polyline class="e hand" points="340,1012 380,1012" marker-end="url(#d3-hand)"/>
+<polyline class="e " points="640,1012 680,1012" marker-end="url(#d3-n)"/>
+<polyline class="e " points="510,739 510,976" marker-end="url(#d3-n)"/>
+<polyline class="e hand" points="340,1139 380,1139" marker-end="url(#d3-hand)"/>
+<polyline class="e " points="640,1139 680,1139" marker-end="url(#d3-n)"/>
+<polyline class="e " points="510,1049 510,1103" marker-end="url(#d3-n)"/>
+<polyline class="e " points="640,1266 680,1266" marker-end="url(#d3-n)"/>
+<polyline class="e " points="510,1176 510,1230" marker-end="url(#d3-n)"/>
+<polyline class="e " points="640,1432 680,1432" marker-end="url(#d3-n)"/>
+<polyline class="e " points="510,1303 510,1396" marker-end="url(#d3-n)"/>
+<polyline class="e " points="340,1561 380,1561" marker-end="url(#d3-n)"/>
+<polyline class="e " points="640,1561 680,1561" marker-end="url(#d3-n)"/>
+<polyline class="e " points="510,1469 510,1525" marker-end="url(#d3-n)"/>
+<polyline class="e " points="640,1690 680,1690" marker-end="url(#d3-n)"/>
+<polyline class="e " points="510,1598 510,1654" marker-end="url(#d3-n)"/>
+<rect class="n script" x="380" y="30" width="260" height="73" rx="7"/>
+<text class="sn" x="394" y="54">01_fine_papers.py</text>
+<text class="ds" x="394" y="72">keeps Fine / Probably Fine rows</text>
+<text class="ds" x="394" y="90">reads the sheet</text>
+<rect class="n plain" x="680" y="30" width="400" height="70" rx="7"/>
+<text class="tg" x="694" y="50">STEP 1 OUTPUT</text>
+<text class="fn" x="694" y="69">elixir_fine_probably_fine.csv</text>
+<text class="ds" x="694" y="87">1,331 rows of the sheet, clean identifiers</text>
+<rect class="n plain" x="40" y="30" width="300" height="70" rx="7"/>
+<text class="tg" x="54" y="50">INPUT · DRIVE</text>
+<text class="fn" x="54" y="69">Publications_Oct2026.xlsx</text>
+<text class="ds" x="54" y="87">ELIXIR Impact sheet, 2,918 rows</text>
+<rect class="n script" x="380" y="143" width="260" height="73" rx="7"/>
+<text class="sn" x="394" y="167">02_openalex.py</text>
+<text class="ds" x="394" y="185">fetch_openalex.py, unchanged</text>
+<text class="ds" x="394" y="203">reads step 1</text>
+<rect class="n plain" x="680" y="143" width="400" height="70" rx="7"/>
+<text class="tg" x="694" y="163">STEP 2 OUTPUT</text>
+<text class="fn" x="694" y="182">works.csv, authorships.csv, unmatched.csv</text>
+<text class="ds" x="694" y="200">papers found in batches of 50; authors cut at 100</text>
+<rect class="n script" x="380" y="256" width="260" height="73" rx="7"/>
+<text class="sn" x="394" y="280">03_lookups.py</text>
+<text class="ds" x="394" y="298">one paper at a time</text>
+<text class="ds" x="394" y="316">reads step 2 (unmatched.csv)</text>
+<rect class="n plain" x="680" y="256" width="400" height="70" rx="7"/>
+<text class="tg" x="694" y="276">STEP 3 OUTPUT</text>
+<text class="fn" x="694" y="295">works.csv, authorships.csv</text>
+<text class="ds" x="694" y="313">the papers step 2 missed</text>
+<rect class="n script" x="380" y="369" width="260" height="73" rx="7"/>
+<text class="sn" x="394" y="393">04_full_authors.py</text>
+<text class="ds" x="394" y="411">every author of every paper</text>
+<text class="ds" x="394" y="429">reads steps 2 and 3</text>
+<rect class="n plain" x="680" y="369" width="400" height="70" rx="7"/>
+<text class="tg" x="694" y="389">STEP 4 OUTPUT</text>
+<text class="fn" x="694" y="408">works.csv, authorships.csv</text>
+<text class="ds" x="694" y="426">steps 2 and 3 together, with every author</text>
+<rect class="n v1326" x="680" y="482" width="400" height="144" rx="7"/>
+<text class="tg v1326" x="694" y="502">1,326 VERSION · SAME FILES IN 4 PLACES</text>
+<text class="fn" x="694" y="521">def_inputs/elixir_works_metadata_openalex.csv</text>
+<text class="ds" x="694" y="539">1,326 papers × 48 columns</text>
+<text class="fn" x="694" y="558">def_inputs/elixir_all_authors_openalex.csv</text>
+<text class="ds" x="694" y="576">22,091 authorships × 18 columns</text>
+<text class="ds" x="694" y="594">has what steps 2–4 make; none of the columns of 5–8</text>
+<text class="ft yes" x="694" y="613">→ read by steps 12, 13 and 14 (diagram 1)</text>
+<rect class="n script" x="380" y="666" width="260" height="73" rx="7"/>
+<text class="sn" x="394" y="690">05_hand_papers.py</text>
+<text class="ds" x="394" y="708">applies curation/</text>
+<text class="ds" x="394" y="726">reads step 1 and curation/</text>
+<rect class="n plain" x="680" y="666" width="400" height="70" rx="7"/>
+<text class="tg" x="694" y="686">STEP 5 OUTPUT</text>
+<text class="fn" x="694" y="705">works.csv, authorships.csv</text>
+<text class="ds" x="694" y="723">the 6 works and their 51 authorships</text>
+<rect class="n hand" x="40" y="666" width="300" height="105" rx="7"/>
+<text class="tg hand" x="54" y="686">BY HAND IN NOVEMBER</text>
+<text class="ds" x="54" y="704">5 sheet rows that OpenAlex did not match</text>
+<text class="ds" x="54" y="722">became 6 works; a person typed in their</text>
+<text class="ds" x="54" y="740">51 authors. Recorded now in curation/:</text>
+<text class="ds" x="54" y="758">hand_papers.csv, hand_authorships.csv</text>
+<rect class="n v1331" x="680" y="811" width="400" height="125" rx="7"/>
+<text class="tg v1331" x="694" y="831">1,331 VERSION · ITS WORKS TABLE WAS NOT KEPT</text>
+<text class="ds" x="694" y="849">the 1,326 version + 5 of these 6 works (not row 544),</text>
+<text class="ds" x="694" y="867">with BIP! values added as step 12 adds them:</text>
+<text class="fn" x="694" y="886">elixir_works_metadata_openalex_bip.csv</text>
+<text class="ds" x="694" y="904">1,331 papers × 64 columns</text>
+<text class="ft yes" x="694" y="923">→ read by the topic analysis (diagram 2)</text>
+<rect class="n script" x="380" y="976" width="260" height="73" rx="7"/>
+<text class="sn" x="394" y="1000">06_orcids.py</text>
+<text class="ds" x="394" y="1018">OpenAlex IDs from ORCIDs</text>
+<text class="ds" x="394" y="1036">reads steps 4 and 5</text>
+<rect class="n plain" x="680" y="976" width="400" height="70" rx="7"/>
+<text class="tg" x="694" y="996">STEP 6 OUTPUT</text>
+<text class="fn" x="694" y="1015">authorships.csv</text>
+<text class="ds" x="694" y="1033">all authorships, with orcid_source</text>
+<rect class="n hand" x="40" y="976" width="300" height="87" rx="7"/>
+<text class="tg hand" x="54" y="996">BY HAND IN NOVEMBER</text>
+<text class="ds" x="54" y="1014">Wrong author IDs fixed (e.g. a name</text>
+<text class="ds" x="54" y="1032">with initials only, linked to the wrong</text>
+<text class="ds" x="54" y="1050">person) and 1 ORCID added. No list kept.</text>
+<rect class="n script" x="380" y="1103" width="260" height="73" rx="7"/>
+<text class="sn" x="394" y="1127">07_preprints.py</text>
+<text class="ds" x="394" y="1145">preprints, published versions</text>
+<text class="ds" x="394" y="1163">reads steps 4 and 5</text>
+<rect class="n plain" x="680" y="1103" width="400" height="70" rx="7"/>
+<text class="tg" x="694" y="1123">STEP 7 OUTPUT</text>
+<text class="fn" x="694" y="1142">works.csv</text>
+<text class="ds" x="694" y="1160">all works, with is_preprint and published_*</text>
+<rect class="n hand" x="40" y="1103" width="300" height="87" rx="7"/>
+<text class="tg hand" x="54" y="1123">BY HAND IN NOVEMBER</text>
+<text class="ds" x="54" y="1141">2 rows taken as preprints were Genome</text>
+<text class="ds" x="54" y="1159">Research articles. Now a rule in</text>
+<text class="ds" x="54" y="1177">07_preprints.py.</text>
+<rect class="n script" x="380" y="1230" width="260" height="73" rx="7"/>
+<text class="sn" x="394" y="1254">08_final_tables.py</text>
+<text class="ds" x="394" y="1272">duplicates; works, authors tables</text>
+<text class="ds" x="394" y="1290">reads steps 1, 4, 5, 6 and 7</text>
+<rect class="n v1332" x="680" y="1230" width="400" height="126" rx="7"/>
+<text class="tg v1332" x="694" y="1250">1,332 VERSION · DRIVE, 10 NOV</text>
+<text class="fn" x="694" y="1269">elixir_works_metadata_openalex.csv</text>
+<text class="ds" x="694" y="1287">1,332 papers × 69 columns; 59 flagged as duplicates</text>
+<text class="fn" x="694" y="1306">elixir_all_authors_openalex.csv</text>
+<text class="ds" x="694" y="1324">authorships; step 10 adds the gender columns</text>
+<text class="ft" x="694" y="1343">works table: not read for the slide</text>
+<rect class="n script" x="380" y="1396" width="260" height="73" rx="7"/>
+<text class="sn" x="394" y="1420">09_unique_authors.py</text>
+<text class="ds" x="394" y="1438">one row per author</text>
+<text class="ds" x="394" y="1456">reads step 8 (authors)</text>
+<rect class="n v1332" x="680" y="1396" width="400" height="89" rx="7"/>
+<text class="tg v1332" x="694" y="1416">1,332 VERSION · DRIVE, 10 NOV</text>
+<text class="fn" x="694" y="1435">elixir_unique_authors.csv</text>
+<text class="ds" x="694" y="1453">11,852 authors, one row each</text>
+<text class="ft yes" x="694" y="1472">→ used for the slide: the persons of gender runs 1, 2</text>
+<rect class="n script" x="380" y="1525" width="260" height="73" rx="7"/>
+<text class="sn" x="394" y="1549">10_first_gender.py</text>
+<text class="ds" x="394" y="1567">merges the first gender run</text>
+<text class="ds" x="394" y="1585">reads step 8 (authors)</text>
+<rect class="n v1332 unused" x="680" y="1525" width="400" height="89" rx="7"/>
+<text class="tg v1332" x="694" y="1545">1,332 VERSION · DRIVE, 10 NOV</text>
+<text class="fn" x="694" y="1564">elixir_all_authors_openalex.csv</text>
+<text class="ds" x="694" y="1582">22,142 authorships × 29 columns</text>
+<text class="ft" x="694" y="1601">not used for the slide</text>
+<rect class="n kept" x="40" y="1525" width="300" height="88" rx="7"/>
+<text class="tg" x="54" y="1545">NOVEMBER OUTPUT · KEPT AS INPUT</text>
+<text class="fn" x="54" y="1564">p29_openalex_authors_fix_gender.tsv</text>
+<text class="ds" x="54" y="1582">first gender run: 5,626 authorships</text>
+<text class="ds" x="54" y="1600">of 102 papers (Drive gender tool)</text>
+<rect class="n script" x="380" y="1654" width="260" height="73" rx="7"/>
+<text class="sn" x="394" y="1678">11_affiliations.py</text>
+<text class="ds" x="394" y="1696">affiliations and mobility</text>
+<text class="ds" x="394" y="1714">reads steps 9 and 10</text>
+<rect class="n v1332 unused" x="680" y="1654" width="400" height="109" rx="7"/>
+<text class="tg v1332" x="694" y="1674">1,332 VERSION · DRIVE, 10 NOV</text>
+<text class="fn" x="694" y="1693">elixir_author_affiliation_history.csv</text>
+<text class="fn" x="694" y="1712">elixir_author_affiliation_summary.csv</text>
+<text class="fn" x="694" y="1731">elixir_author_affiliation_summary_fullcareer.csv</text>
+<text class="ft" x="694" y="1750">not used for the slide</text>
+</svg>
+      </div>
+      <figcaption>Of all the files of steps 1 to 11, only <code>elixir_unique_authors.csv</code> (step 9) reached the slide, as the list of persons of the gender runs.</figcaption>
+    </figure>
+  </section>
+
+
+  <section>
+    <h2>5. Every file behind the slide: where it comes from and which scripts read it</h2>
+    <p class="muted prose">One row per file, in the order the processes made them (diagrams 1 and 2). <b>Comes out of</b>: the script that wrote the file, and when, where known. <b>Read by</b>: the scripts that take the file as input. Step numbers are those of the reproduction.</p>
+    <div class="tablewrap"><table><thead><tr><th>File</th><th>Version</th><th>Comes out of (output of)</th><th>Read by (input of)</th></tr></thead><tbody>
+<tr><td class="nw"><code>elixir_unique_authors.csv</code></td><td><span class="v v1332">1,332</span></td><td>Step 9, 10 Nov (the November script was not found; here <code>09_unique_authors.py</code>).</td><td><code>dedup_elixir_authors.py</code> (step 13); <code>11_affiliations.py</code> (step 11).</td></tr>
+<tr><td class="nw"><code>def_inputs/elixir_all_authors_openalex.csv</code></td><td><span class="v v1326">1,326</span></td><td>A copy of the authors table saved after the OpenAlex searches (steps 2–4). The script that wrote it was not found.</td><td><code>dedup_elixir_authors.py</code> (step 13, for the countries); <code>link_gender_to_authorships.py</code> (step 13); <code>authors_gender.py</code> (step 14).</td></tr>
+<tr><td class="nw"><code>elixir_unique_authors_dedup_countries.csv</code></td><td>persons <span class="v v1332">1,332</span>, countries <span class="v v1326">1,326</span></td><td><code>dedup_elixir_authors.py</code> (step 13), 11 Nov 01:12.</td><td><code>infer_gender.py</code> on MN5: gender run 2.</td></tr>
+<tr><td class="nw"><code>elixir_unique_authors_dedup_countries_gender.tsv</code></td><td>gender run 2</td><td><code>infer_gender.py</code> on MN5 (gender run 2), 11 Nov 01:59.</td><td><code>link_gender_to_authorships.py</code> (step 13); <code>authors_gender.py</code> (step 14); <code>orcid_check.py</code> and <code>author_works.py</code> (to pick the persons); <code>career_indicators.py</code> (step 15); <code>attach_first_author_gender.py</code> (step 17).</td></tr>
+<tr><td class="nw"><code>elixir_all_authors_openalex_gender.csv</code></td><td><span class="v v1326">1,326</span></td><td><code>authors_gender.py</code> (step 14), 12 Nov.</td><td><code>orcid_check.py</code> and <code>author_works.py</code> (who is first, last or corresponding author); <code>career_trajectories.py</code> (step 16).</td></tr>
+<tr><td class="nw"><code>orcid_check_first_last_corresponding.tsv</code></td><td></td><td><code>orcid_check.py</code> on MN5, 12 Nov (ORCID API).</td><td><code>career_indicators.py</code> (step 15).</td></tr>
+<tr><td class="nw"><code>author_works_first_last_corresponding.tsv.gz</code></td><td></td><td><code>author_works.py</code> on MN5, 12 Nov (OpenAlex).</td><td><code>career_indicators.py</code> (step 15); <code>career_trajectories.py</code> (step 16).</td></tr>
+<tr><td class="nw"><code>career_indicators_first_last_corresponding.tsv</code></td><td></td><td><code>career_indicators.py</code> (step 15), 12 Nov.</td><td><code>career_trajectories.py</code> (step 16).</td></tr>
+<tr><td class="nw"><code>career_trajectories_figures/</code><br><code>reaching_last_authorship_first_authors.png</code></td><td></td><td><code>career_trajectories.py</code> (step 16).</td><td><b>The slide.</b></td></tr>
+<tr><td class="nw"><code>elixir_works_metadata_openalex_bip.csv</code></td><td><span class="v v1331">1,331</span></td><td>BIP! columns added, as <code>openalex_bip.py</code> adds them, to a works table of 1,331 papers that was not kept. Who ran it and when is not recorded.</td><td><code>count_topics.py</code>, <code>compare_topic_bip_openalex.py</code>, <code>attach_first_author_gender.py</code> (step 17).</td></tr>
+<tr><td class="nw"><code>topic_comparison_samples/</code><br><code>cache/bip_scores.jsonl</code></td><td></td><td><code>compare_topic_bip_openalex.py</code> in November: random OpenAlex papers per topic, and their BIP! scores.</td><td><code>compare_topic_bip_openalex.py --reuse-samples</code> (step 17).</td></tr>
+<tr><td class="nw"><code>openalex_topic_counts.csv</code></td><td><span class="v v1331">1,331</span></td><td><code>count_topics.py</code> (step 17).</td><td><code>compare_topic_bip_openalex.py</code>, <code>compare_topic_gender_bip.py</code> (step 17).</td></tr>
+<tr><td class="nw"><code>elixir_works_with_first_author_gender.csv</code><br><code>elixir_works_with_last_author_gender.csv</code></td><td><span class="v v1331">1,331</span></td><td><code>attach_first_author_gender.py --role first</code> / <code>--role last</code> (step 17).</td><td><code>compare_topic_gender_bip.py</code> (step 17); also <code>attach_author_academic_age.py</code>, for the age figures (not on the slide).</td></tr>
+<tr><td class="nw"><code>topic_gender_figures/bars_pct_cc_top10.png</code><br><code>topic_last_author_gender_figures/share_by_topic.png</code><br><code>topic_comparison_figures/forest_pct_cc_top10.png</code></td><td></td><td><code>compare_topic_gender_bip.py</code> (first author; last author); <code>compare_topic_bip_openalex.py</code> (step 17).</td><td><b>The slide.</b></td></tr>
+</tbody></table></div>
+  </section>
+
+  <section>
+    <h2>6. Every file of steps 1 to 11</h2>
+    <p class="muted prose">The same, for the files that build the tables (diagram 3). Files written by a step of the reproduction are shown with their folder in <code>results/</code> where the same name is used by several steps.</p>
+    <div class="tablewrap"><table><thead><tr><th>File</th><th>Version</th><th>Comes out of (output of)</th><th>Read by (input of)</th></tr></thead><tbody>
+<tr><td class="nw"><code>Publications_Oct2026.xlsx</code></td><td></td><td>The ELIXIR Impact Group sheet (Drive; export of 16 Nov).</td><td><code>01_fine_papers.py</code> (step 1).</td></tr>
+<tr><td class="nw"><code>01_fine_papers/elixir_fine_probably_fine.csv</code></td><td></td><td><code>01_fine_papers.py</code> (step 1).</td><td><code>02_openalex.py</code>, <code>05_hand_papers.py</code>, <code>08_final_tables.py</code>.</td></tr>
+<tr><td class="nw"><code>02_openalex/works.csv</code><br><code>02_openalex/authorships.csv</code><br><code>02_openalex/authors.csv</code><br><code>02_openalex/unmatched.csv</code><br><code>02_openalex/works_raw.jsonl</code></td><td></td><td><code>02_openalex.py</code> (step 2: <code>fetch_openalex.py</code>).</td><td><code>03_lookups.py</code> (only <code>unmatched.csv</code>); <code>04_full_authors.py</code>.</td></tr>
+<tr><td class="nw"><code>03_lookups/works.csv</code><br><code>03_lookups/authorships.csv</code><br><code>03_lookups/works_raw.jsonl</code></td><td></td><td><code>03_lookups.py</code> (step 3).</td><td><code>04_full_authors.py</code>.</td></tr>
+<tr><td class="nw"><code>04_full_authors/works.csv</code><br><code>04_full_authors/authorships.csv</code><br><code>04_full_authors/works_raw.jsonl</code></td><td></td><td><code>04_full_authors.py</code> (step 4).</td><td><code>06_orcids.py</code>, <code>07_preprints.py</code>, <code>08_final_tables.py</code>. The 1,326 version holds what these files hold.</td></tr>
+<tr><td class="nw"><code>curation/hand_papers.csv</code><br><code>curation/hand_authorships.csv</code></td><td></td><td>The hand work of November (step 5), taken out of the 1,332 tables by <code>record_hand_decisions.py</code>.</td><td><code>05_hand_papers.py</code>; also <code>06_orcids.py</code>, <code>07_preprints.py</code>, <code>08_final_tables.py</code> (which sheet rows step 5 replaces).</td></tr>
+<tr><td class="nw"><code>05_hand_papers/works.csv</code><br><code>05_hand_papers/authorships.csv</code><br><code>05_hand_papers/works_raw.jsonl</code></td><td></td><td><code>05_hand_papers.py</code> (step 5).</td><td><code>06_orcids.py</code>, <code>07_preprints.py</code>, <code>08_final_tables.py</code>. 5 of its 6 works are in the 1,331 version.</td></tr>
+<tr><td class="nw"><code>06_orcids/authorships.csv</code></td><td></td><td><code>06_orcids.py</code> (step 6).</td><td><code>08_final_tables.py</code>.</td></tr>
+<tr><td class="nw"><code>07_preprints/works.csv</code></td><td></td><td><code>07_preprints.py</code> (step 7).</td><td><code>08_final_tables.py</code>.</td></tr>
+<tr><td class="nw"><code>elixir_works_metadata_openalex.csv</code></td><td><span class="v v1332">1,332</span></td><td><code>08_final_tables.py</code> (step 8), 10 Nov.</td><td><span class="muted">nothing behind the slide</span> (a copy in <code>topic_analysis/data/</code> is not read).</td></tr>
+<tr><td class="nw"><code>08_final_tables/elixir_all_authors_openalex.csv</code></td><td><span class="v v1332">1,332</span></td><td><code>08_final_tables.py</code> (step 8), without gender.</td><td><code>09_unique_authors.py</code>, <code>10_first_gender.py</code>.</td></tr>
+<tr><td class="nw"><code>elixir_unique_authors.csv</code></td><td><span class="v v1332">1,332</span></td><td><code>09_unique_authors.py</code> (step 9).</td><td><code>dedup_elixir_authors.py</code> (step 13) → gender runs 1 and 2 → <b>the slide</b>; <code>11_affiliations.py</code>.</td></tr>
+<tr><td class="nw"><code>p29_openalex_authors_fix_gender.tsv</code></td><td>first gender run</td><td>The Drive gender tool, before 10 Nov.</td><td><code>10_first_gender.py</code> (step 10).</td></tr>
+<tr><td class="nw"><code>10_first_gender/elixir_all_authors_openalex.csv</code></td><td><span class="v v1332">1,332</span></td><td><code>10_first_gender.py</code> (step 10): 22,142 × 29.</td><td><code>11_affiliations.py</code>.</td></tr>
+<tr><td class="nw"><code>elixir_author_affiliation_history.csv</code><br><code>elixir_author_affiliation_summary.csv</code><br><code>elixir_author_affiliation_summary_fullcareer.csv</code></td><td><span class="v v1332">1,332</span></td><td><code>11_affiliations.py</code> (step 11).</td><td><span class="muted">nothing behind the slide</span>.</td></tr>
+</tbody></table></div>
+  </section>
+
+  <section>
+    <h2>7. Made in November, but not used for the slide</h2>
+    <p class="muted prose">These files were made, and are reproduced here, but no process behind the four slide figures read them. Some may have been read by November analyses that are not reproduced yet: the exploratory analysis, the <code>author_careers</code> plots, the ELIXIR Nodes notebooks.</p>
+    <div class="tablewrap"><table><thead><tr><th>File</th><th>Version</th><th>Comes out of (output of)</th><th>Read by (input of)</th></tr></thead><tbody>
+<tr><td class="nw"><code>elixir_works_metadata_openalex.csv</code></td><td><span class="v v1332">1,332</span></td><td><code>08_final_tables.py</code> (step 8).</td><td><span class="muted">nothing behind the slide</span>. A copy is in <code>topic_analysis/data/</code>, but no topic script reads it.</td></tr>
+<tr><td class="nw"><code>10_first_gender/elixir_all_authors_openalex.csv</code></td><td><span class="v v1332">1,332</span></td><td><code>10_first_gender.py</code> (step 10): 22,142 × 29, with the first gender run.</td><td>Only <code>11_affiliations.py</code>. The career processes read the authors table of the 1,326 version.</td></tr>
+<tr><td class="nw"><code>elixir_author_affiliation_history.csv</code><br><code>elixir_author_affiliation_summary.csv</code><br><code>elixir_author_affiliation_summary_fullcareer.csv</code></td><td><span class="v v1332">1,332</span></td><td><code>11_affiliations.py</code> (step 11).</td><td><span class="muted">nothing behind the slide</span>.</td></tr>
+<tr><td class="nw"><code>elixir_works_metadata_openalex_bip.csv</code><br><code>elixir_works_metadata_openalex_bip_extra.csv</code></td><td><span class="v v1326">1,326</span></td><td><code>openalex_bip.py</code> (step 12) on <code>def_inputs/elixir_works_metadata_openalex.csv</code> and the BIP! DB v23 files: 1,326 rows.</td><td><span class="muted">nothing behind the slide</span>. The topic analysis read the 1,331-row BIP! table instead.</td></tr>
+<tr><td class="nw"><code>elixir_unique_authors_dedup_gender.tsv</code></td><td>gender run 1</td><td><code>infer_gender.py</code> on MN5, 11 Nov 00:59, on <code>elixir_unique_authors_dedup.csv</code> (names only).</td><td><code>link_gender_to_authorships.py</code>, only to build the review list.</td></tr>
+<tr><td class="nw"><code>elixir_all_authors_openalex_gender.tsv</code><br><code>review_gender.tsv</code></td><td><span class="v v1326">1,326</span></td><td><code>link_gender_to_authorships.py</code> (step 13), 11 Nov 02:13: gender runs 1 and 2 put on the authorships of <code>def_inputs/</code>.</td><td><span class="muted">nothing behind the slide</span>. Step 14 (<code>authors_gender.py</code>) put the gender on the authorships again, its own way. The review was never done.</td></tr>
+<tr><td class="nw"><code>elixir_authors_academic_age.csv</code></td><td></td><td><code>calc_acad_age.py</code> (Drive; one OpenAlex query per author; not reproduced yet).</td><td><code>attach_author_academic_age.py</code> (step 17), for the age figures, which are not on the slide.</td></tr>
+<tr><td class="nw"><code>authors_elixir_nodes/data/graph.sqlite</code></td><td></td><td>The ELIXIR knowledge graph given to the team (Drive, <code>Authors ELIXIR nodes/data/</code>, 12 Nov): people, organisations, ELIXIR Nodes and their links.</td><td><code>02_link_authors_by_graph.ipynb</code> (ELIXIR Nodes notebooks, Drive; not reproduced yet) → <code>authors_nodes_by_graph.xlsx</code>. The slide’s 52% comes from notebook 01 (by affiliation), not from the graph.</td></tr>
+<tr><td class="nw"><code>manual_authors_for_genderize.csv</code></td><td></td><td>Typed by hand, 10 Nov: the 51 authors of the works completed by hand.</td><td>No script found.</td></tr>
+<tr><td class="nw">13 of the 14 career figures;<br>41 of the 44 topic figures</td><td></td><td><code>career_trajectories.py</code> (step 16); the topic scripts (step 17).</td><td>Not on the slide.</td></tr>
+</tbody></table></div>
+    <p class="muted prose" style="margin-top:12px">The numbers in the slide’s text (52% of authors linked to an ELIXIR Node; “≈96% accuracy”) are not traced here yet.</p>
+  </section>
+
+  <section>
+    <h2>8. What was done by hand</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Step</th><th>What a person did in November</th><th>Recorded?</th><th>In which version</th></tr></thead>
+      <tbody>
+        <tr><td class="num">5</td><td>Resolved 5 sheet rows that OpenAlex did not match into 6 works (one abstract book split into its 2 ELIXIR posters) and typed in their 51 authors.</td><td>Only inside the 1,332 tables. Now taken out into <code>curation/hand_papers.csv</code> and <code>curation/hand_authorships.csv</code>, which <code>05_hand_papers.py</code> applies.</td><td><span class="v v1332">1,332</span>: all 6. <span class="v v1331">1,331</span>: 5 works, not row 544. <span class="v v1326">1,326</span>: none.</td></tr>
+        <tr><td class="num">6</td><td>Fixed wrong author attributions (e.g. a name written with initials only, linked to the wrong person) and added 1 ORCID.</td><td>No list was kept.</td><td><span class="v v1332">1,332</span>. Not known for the others.</td></tr>
+        <tr><td class="num">7</td><td>Corrected 2 rows taken as preprints: they were Genome Research articles.</td><td>In the data guide; now a rule in <code>07_preprints.py</code>.</td><td><span class="v v1332">1,332</span> only (<code>is_preprint</code>).</td></tr>
+        <tr><td class="num">13</td><td>Typed the 51 authors of the works completed by hand into <code>manual_authors_for_genderize.csv</code>, for the gender tool.</td><td>The file exists (10 Nov); no script we have reads it.</td><td>Not known whether it was run.</td></tr>
+        <tr><td class="num">13</td><td>Was to check the 233 persons of <code>review_gender.tsv</code>.</td><td>Never done.</td><td>Gender run 2 was used without this check.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>9. The reproduction: what each script does</h2>
+    <p class="muted prose">The folder <code>elixir_papers_authors/</code> turns each November process into a numbered script. It has two halves that do not feed each other. Steps 1 to 11 rebuild the 1,332 version from the sheet. Steps 12 to 17 run the November scripts, unchanged, on copies of the very files they read in November (kept in <code>inputs/</code> under their original names), so their results can be compared with November’s. Nothing is done by hand: the November hand decisions are recorded in <code>curation/</code>.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Step</th><th>Script</th><th>What it does</th><th>Same as November?</th></tr></thead>
+      <tbody>
+<tr><td class="num">1</td><td class="nw"><code>01_fine_papers.py</code></td><td>Keeps the Fine/Probably Fine rows of the ELIXIR sheet and adds clean DOI, PMID, PMCID and preprint IDs.</td><td><span class="chip same">Identical</span></td></tr>
+<tr><td class="num">2</td><td class="nw"><code>02_openalex.py</code></td><td>The November <code>fetch_openalex.py</code>, unchanged: finds each paper in OpenAlex in batches (DOI, PMID, PMCID) and downloads its metadata and authors.</td><td><span class="chip near">Almost</span> November’s own output was not kept; the same OpenAlex work for 1,273 rows.</td></tr>
+<tr><td class="num">3</td><td class="nw"><code>03_lookups.py</code></td><td>Looks up one at a time, by DOI and then by PMCID, the papers the batch search of step 2 missed.</td><td><span class="chip same">Same</span> finds again all 47 November DOI lookups.</td></tr>
+<tr><td class="num">4</td><td class="nw"><code>04_full_authors.py</code></td><td>Joins steps 2 and 3 and downloads again, one at a time, the papers whose author list OpenAlex cut at 100.</td><td><span class="chip near">Almost</span> 19,248 → 21,951 authorships; OpenAlex has changed some papers since.</td></tr>
+<tr><td class="num">5</td><td class="nw"><code>05_hand_papers.py</code></td><td>Adds the 5 sheet rows a person completed by hand in November (6 works, 51 authorships), from the decisions recorded in <code>curation/</code>.</td><td><span class="chip same">Same</span> applied from <code>curation/</code>.</td></tr>
+<tr><td class="num">6</td><td class="nw"><code>06_orcids.py</code></td><td>Fills the OpenAlex author ID of authors that only had an ORCID, and records where each ORCID came from.</td><td><span class="chip near">Almost</span> 86 IDs filled; November’s hand fixes were not recorded.</td></tr>
+<tr><td class="num">7</td><td class="nw"><code>07_preprints.py</code></td><td>Marks the preprints and finds their published version through Europe PMC and OpenAlex.</td><td><span class="chip same">Same in 1,331 of 1,332 rows</span></td></tr>
+<tr><td class="num">8</td><td class="nw"><code>08_final_tables.py</code></td><td>Flags duplicate papers (<code>keep_for_index</code>) and writes the works table (69 columns) and the authors table.</td><td><span class="chip same">Duplicates identical</span> the rest differs where OpenAlex changed.</td></tr>
+<tr><td class="num">9</td><td class="nw"><code>09_unique_authors.py</code></td><td>One row per distinct author: splits names, recovers first names that are only an initial (ORCID, OpenAlex), marks groups and consortia.</td><td><span class="chip near">Over 99% the same</span> same rules; OpenAlex data changed.</td></tr>
+<tr><td class="num">10</td><td class="nw"><code>10_first_gender.py</code></td><td>Merges into the authors table the first gender run (the Drive gender tool, run in November on 102 papers).</td><td><span class="chip same">Gender identical</span> all 8 gender columns.</td></tr>
+<tr><td class="num">11</td><td class="nw"><code>11_affiliations.py</code></td><td>Downloads each author’s affiliation history from OpenAlex and measures mobility since 2013 and over the whole career.</td><td><span class="chip near">Almost</span> same formulas; values differ where OpenAlex changed.</td></tr>
+<tr><td class="num">12</td><td class="nw"><code>12_bip.py</code></td><td>Runs the November <code>openalex_bip.py</code>, unchanged, on the 1,326 works table, to attach the BIP! impact indicators to each paper.</td><td><span class="chip same">Identical</span></td></tr>
+<tr><td class="num">13</td><td class="nw"><code>13_gender.py</code></td><td>Runs the November MN5 gender scripts, unchanged: one row per person (input of gender run 2), the gender of every authorship and the review list.</td><td><span class="chip same">Identical</span></td></tr>
+<tr><td class="num">14</td><td class="nw"><code>14_authors_gender.py</code></td><td>Runs the November <code>authors_gender.py</code>: puts the gender of each person (run 2) on the 22,091 authorships of the 1,326 version.</td><td><span class="chip same">Identical</span></td></tr>
+<tr><td class="num">15</td><td class="nw"><code>15_career_indicators.py</code></td><td>Runs the November <code>career_indicators.py</code>: academic age, gaps and first/last-author shares of 1,792 persons.</td><td><span class="chip same">Identical</span></td></tr>
+<tr><td class="num">16</td><td class="nw"><code>16_career_trajectories.py</code></td><td>Runs the November <code>career_trajectories.py</code> and <code>report_pdf.py</code>: career tables, 14 figures and a PDF report.</td><td><span class="chip same">Identical</span> figures too, pixel for pixel.</td></tr>
+<tr><td class="num">17</td><td class="nw"><code>17_topics.py</code></td><td>Runs the 6 November topic scripts: ELIXIR against OpenAlex by topic, gender and academic age (16 tables, 44 figures, 5 reports).</td><td><span class="chip same">Tables and reports identical</span> 28 figures the same picture; 16 drawn on another computer differ by a few pixels in size.</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Tools (not November processes)</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Script</th><th>What it does</th></tr></thead>
+      <tbody>
+<tr><td class="nw"><code>common.py</code></td><td>Shared code: folders, reading and writing tables, logs, cached web requests and running the November scripts.</td></tr>
+<tr><td class="nw"><code>update_manifest.py</code></td><td>Records every file of <code>inputs/</code> with its origin and sha256 in <code>inputs/MANIFEST.csv</code>.</td></tr>
+<tr><td class="nw"><code>record_hand_decisions.py</code></td><td>Takes November’s hand decisions out of the 1,332 tables into <code>curation/</code> (run once).</td></tr>
+<tr><td class="nw"><code>collect_results.py</code></td><td>Copies every result into <code>all_results/</code>, ordered by kind, with an index.</td></tr>
+<tr><td class="nw"><code>tests/same_as_november.py</code></td><td>Compares each step’s output with the November file of the same name: tables, figures and reports.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Where everything is</h2>
+    <dl>
+      <dt>The reproduction</dt><dd><code>~/projects/BioHackathonEU-2026-team/worktrees/elixir-papers-authors/elixir_papers_authors/</code></dd>
+      <dt>Scripts</dt><dd><code>scripts/</code>, one per step, numbered</dd>
+      <dt>Results of each step</dt><dd><code>results/&lt;step&gt;/</code>, with the November file names</dd>
+      <dt>All results together</dt><dd><code>all_results/</code>: <code>tables/</code>, <code>career_trajectories/</code>, <code>topics/</code>, and the 4 slide figures in <code>slide/</code></dd>
+      <dt>November’s own files</dt><dd><code>tests/november/&lt;step&gt;/</code>, to compare with</dd>
+      <dt>Inputs and their origin</dt><dd><code>inputs/MANIFEST.csv</code></dd>
+      <dt>Each step, its queries and hand work</dt><dd><code>steps.md</code> and <code>README.md</code></dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Glossary</h2>
+    <dl>
+      <dt>Authorship</dt><dd>One author on one paper. A paper with 10 authors has 10 authorships.</dd>
+      <dt>Person</dt><dd>One author counted once, however many papers they sign.</dd>
+      <dt>Version (1,326 / 1,331 / 1,332)</dt><dd>The works and authors tables as they were at different moments of the November work, named by their number of papers.</dd>
+      <dt>Duplicate</dt><dd>A paper listed twice in the sheet, e.g. a preprint and its published version. The 1,332 version flags 59 with <code>keep_for_index = no</code>.</dd>
+      <dt>Gender run</dt><dd>One pass of the gender tool over a table of names.</dd>
+      <dt><code>def_inputs/</code></dt><dd>A folder on MN5 holding one of the four identical copies of the 1,326 version.</dd>
+      <dt>OpenAlex</dt><dd>Open database of publications: papers, authors, topics, citations.</dd>
+      <dt>BIP!</dt><dd>Service with impact indicators for each paper: popularity, influence, citation count.</dd>
+      <dt>MN5</dt><dd>MareNostrum 5, the BSC supercomputer where gender was inferred with a language model.</dd>
+    </dl>
+  </section>
+</main>

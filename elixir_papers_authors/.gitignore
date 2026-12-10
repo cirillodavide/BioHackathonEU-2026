@@ -1,0 +1,14 @@
+# Data of elixir_papers_authors/: not in git (tables with names of people)
+inputs/*
+!inputs/MANIFEST.csv
+results/
+tests/november/
+cache/
+__pycache__/
+# hand decisions that name people
+curation/hand_authorships.csv
+# Python environment of step 17 (see config/requirements_topics.txt)
+.venv-topics/
+# all the results in one place: copies made by scripts/collect_results.py (only its index in git)
+all_results/*
+!all_results/README.md

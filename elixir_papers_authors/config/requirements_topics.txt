@@ -1,0 +1,14 @@
+# Python packages for step 17 (the topic analysis), as in November: its figures of topics
+# and gender were drawn with matplotlib 3.11.0 (written inside each November PNG).
+#   python3 -m venv --copies .venv-topics && rm -f .venv-topics/lib64   (copies, no symbolic links)
+#   .venv-topics/bin/pip install -r config/requirements_topics.txt
+matplotlib==3.11.0
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.69.1
+kiwisolver==1.5.1
+numpy==2.5.5
+pandas==3.1.2
+pillow==13.0.0
+pyparsing==3.3.3
+requests==2.34.2

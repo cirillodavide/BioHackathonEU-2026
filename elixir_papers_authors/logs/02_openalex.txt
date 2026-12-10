@@ -1,0 +1,41 @@
+1331 publications to match
+  doi: batch 1, 50 found so far
+  doi: batch 2, 100 found so far
+  doi: batch 3, 150 found so far
+  doi: batch 4, 200 found so far
+  doi: batch 5, 250 found so far
+  doi: batch 6, 300 found so far
+  doi: batch 7, 350 found so far
+  doi: batch 8, 400 found so far
+  doi: batch 9, 450 found so far
+  doi: batch 10, 500 found so far
+  doi: batch 11, 550 found so far
+  doi: batch 12, 600 found so far
+  doi: batch 13, 650 found so far
+  doi: batch 14, 697 found so far
+  doi: batch 15, 737 found so far
+  doi: batch 16, 786 found so far
+  doi: batch 17, 835 found so far
+  doi: batch 18, 883 found so far
+  doi: batch 19, 930 found so far
+  doi: batch 20, 979 found so far
+  doi: batch 21, 1024 found so far
+  doi: batch 22, 1074 found so far
+  doi: batch 23, 1124 found so far
+  doi: batch 24, 1172 found so far
+  doi: batch 25, 1219 found so far
+  pmid: batch 1, 36 found so far
+  pmcid: batch 1, 43 found so far
+matched 1279 / 1331; 18297 authorships; 52 unmatched
+fetching stats for 9426 authors
+  authors: batch 20, 1000 done
+  authors: batch 40, 2000 done
+  authors: batch 60, 3000 done
+  authors: batch 80, 4000 done
+  authors: batch 100, 5000 done
+  authors: batch 120, 6000 done
+  authors: batch 140, 7000 done
+  authors: batch 160, 8000 done
+  authors: batch 180, 9000 done
+authors.csv: 9426 authors
+exit 0

@@ -1,0 +1,12 @@
+{
+  "step": "12_bip",
+  "date": "2026-12-10T09:08:58",
+  "rows": 1326,
+  "with_bip": 1325,
+  "matched_by": {
+    "doi": 1322,
+    "openalex_doi": 2,
+    "pmid": 1,
+    "": 1
+  }
+}
