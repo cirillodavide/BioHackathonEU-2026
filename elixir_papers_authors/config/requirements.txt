@@ -1,0 +1,9 @@
+# Python 3.12. The versions the reproduction ran with: steps 1 to 16, the tools and tests/.
+# Step 17 has its own environment: requirements_topics.txt.
+matplotlib==3.9.2
+numpy==1.26.4
+openpyxl==3.1.5
+pandas==2.2.2
+pillow==10.4.0
+pyyaml==6.0.1
+requests==2.32.3
