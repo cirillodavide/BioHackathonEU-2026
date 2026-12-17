@@ -1,0 +1,5 @@
+# Step 22 (gender), on top of requirements.txt. Python 3.10 or newer.
+# prenomen 2.x keeps the 1.x prompt byte for byte, so results compare with November's (1.x).
+# Its name dictionaries are downloaded apart: prenomen-dicts get all (needs internet; ~330 MB),
+# then point PRENOMEN_DICT_DIR at them. The vLLM server (backend hpc) runs in its own environment.
+prenomen==2.0.0
