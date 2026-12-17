@@ -311,3 +311,107 @@ version of `fetch_openalex.py`. Script numbers therefore run 1 to 13.
   flag (step 11) are rules inferred from the November tables, not exact.
 - **GPU runs.** The two gender tool runs (steps 10 and 13) are November outputs
   used as inputs.
+
+---
+
+## Corrections after November
+
+Status: 11 Dec 2026, branch `academic-age-fix`. Steps 1 to 17 reproduce November
+and are not changed. The corrections are new steps, 18 to 23, with their
+parameters in `config/config.yaml` (`career_years`, `academic_age`, `gender`).
+
+### The problem
+
+The academic-age table of November (`topic_analysis/data/elixir_authors_academic_age.csv`,
+made by `calc_acad_age.py`, which took the earliest publication year OpenAlex
+gives) has impossible first years: 19 authors before 1900, 65 before 1940, 243
+with more than 60 years of academic age (OpenAlex A5068643623: 1676, 350 years;
+A5030731998: 1829; A5055611974: 1862; A5112832589: 1881), and 12 with last year
+2027. OpenAlex attaches old works of namesakes to living authors. The
+affiliation history has the same problem, milder (earliest year 1900).
+
+### The rule (steps 18 and 19)
+
+1. Years before 1940 (`min_year`) and after the current year are dropped.
+2. Career start: walking back from the latest year, stop at the first gap
+   longer than 10 years (`max_gap`); earlier years are dropped.
+3. Years from 2013 on (`protect_from`) are never dropped by rule 2.
+4. (step 18) When the academic age is still above 50 (`anchor_above_age`), the
+   profile merges namesakes with continuous years (A5068643623: works in every
+   decade since 1951). Only the works signed with the institutions, or their
+   children, of the author's ELIXIR papers count, and rules 1-3 apply to
+   them: `/works?filter=author.id:<A>,authorships.institutions.lineage:<I…>&group_by=publication_year`.
+   A5068643623: 1951 → 1980; the ORCID record starts in 1979.
+
+### The steps
+
+| Step | What it does | Result (11 Dec) |
+|---|---|---|
+| `18_academic_age` | one `GET /works?filter=author.id:<A>&group_by=publication_year` per author (cache `openalex_works_by_year.jsonl`), rules 1-4; November columns plus `first_pub_year_raw`, `dropped_years`, `n_works_dropped`, `anchor`, `first_pub_year_unanchored` | 11,269 authors; 866 with years dropped (18,942 works); 210 anchored, 18 with no institution to anchor; earliest first year 1950, latest last year 2026; 5 ages above 60 (were 243) |
+| `19_affiliations_clean` | the same rule on step 11's history; both summaries again with step 11's formulas; `author_affiliation_dropped_years.csv` | 511 authors with years dropped, 746 history rows removed; earliest year 1912 → 1950; whole-career first year changed for 483 authors; **the namesake rule changes 0 cells of the 2013-2026 summary**; 29 authors' window changes only because a 2027 year is dropped (rule 1) |
+| `20_topics_age_corrected` | November's age analysis (`attach_author_academic_age.py`, `compare_topic_age_gender_bip.py`, both roles) in two copies of the November folder that differ only in the age table; tables and figures side by side in `comparison/` | the November copy gives November's counts exactly; see below |
+| `21_age_orcid_check` | 10 authors (the 4 worst November first years, 6 at random with dropped years) against their public ORCID record | corrected first year within 5 years of ORCID's for 6 of 9 with ORCID works, the raw one for 2 |
+| `22_gender` | gender of every person of step 9 with prenomen 2.0 (same prompt as November's 1.x), keyed by today's IDs; model on your own cluster (`backend: hpc`, vLLM; `scripts/mn5/gender.sbatch`) or hosted with your own credits (`backend: api`, only with `send_names_outside: true`) | not run yet (needs the MN5 GPU job) |
+| `23_big_table` | one row per authorship with every variable: paper, BIP!, authorship, person, gender (step 22, and November's to compare), corrected academic age and stage, both affiliation summaries; `columns.csv` lists each column's source | tested on November stand-in tables (22,142 rows, 174 columns); runs after step 22 |
+
+`scripts/run_pipeline.py` runs 01-11 and 18-23 in order, with retries; `--start
+authors` starts at step 9 for someone who has the tables of step 8.
+
+### Against November
+
+- First year changed for 1,512 authors: **761 by the rule** (17 November first
+  years before 1900, 36 in 1900-1939, 708 from 1940 on), 419 because OpenAlex's
+  own earliest year is no longer November's (works added or removed since; median
+  -1 year), 332 IDs November did not have.
+- Researcher stage at the paper (step 20, papers of the November BIP! table):
+
+  | | first author, November → corrected | last author, November → corrected |
+  |---|---|---|
+  | R1 (0-4 years) | 298 → 307 | 16 → 18 |
+  | R2 (5-10) | 408 → 428 | 76 → 81 |
+  | R3 (11-20) | 384 → 391 | 442 → 447 |
+  | R4 (21+) | 203 → 171 | 740 → 751 |
+  | implausible (> 60) | 15 → 0 | 31 → 0 |
+  | unknown | 23 → 34 | 26 → 34 |
+
+  First authors: the leading stage (R4) loses 14 women (60 → 46) and 16 men
+  (141 → 125). Last authors: women 39% established / 53% leading → 37% / 54%;
+  men 33% / 61% → 33% / 60%. The picture of the November figures does not
+  change. The papers that become "unknown" (11 first, 8 last) are all authors
+  whose November OpenAlex ID no longer exists (254 of 11,191 IDs merged or split
+  since November).
+- ORCID check (`results/21_age_orcid_check/orcid_check.csv`): A5030731998 1981
+  (ORCID 1982), A5068643623 1980 (1979), A5055611974 1992 (1988), A5112832589
+  2006 (no works in ORCID). Two random authors keep a first year about 15 years
+  before their ORCID works (A5043865112: 1996 vs 2010, A5031861795: 1990 vs
+  2005); ORCID lists are often
+  incomplete, but these may keep namesake years the gap rule cannot see.
+
+### What the rule cannot fix
+
+- 5 authors are still above 60: A5064003351 (1950), A5069364785 (1951) and
+  A5103048260 (1963) have no institution ID on their ELIXIR authorships to
+  anchor on; A5051508644 (1961) and A5015988586 (1965) are anchored and still
+  too long (one of them looks like two people of the same name, a generation
+  apart, at the same institution). 36 more are between 51 and 60.
+- Namesake works inside a continuous career, or after 2013, are not detected.
+- The analyses join on November's OpenAlex IDs; 254 of them no longer exist.
+
+### How it was run
+
+On a Windows laptop, Python 3.13 (3.12 was not available), with current versions
+of the packages of `config/requirements.txt`, not the pinned ones. Steps 1-11
+were run again on 10 Dec (the 10 Dec run of the reproduction log was on another
+computer): the same counts, but step 11's history has 155,428 rows instead of
+154,286 (OpenAlex changed during the day). `curation/hand_authorships.csv` was
+rebuilt from the November authors table with the filter of
+`record_hand_decisions.py` (the same 51 rows). Step 18 used one OpenAlex key:
+11,269 + 210 requests, about 1.1 days of the free daily budget, finished with
+prepaid credit.
+
+### Next
+
+- Step 22 on MareNostrum 5 (`scripts/mn5/gender.sbatch`, account and paths to fill), then step 23.
+- All the papers of the ELIXIR sheet (2,918 rows: also the 1,587 "RI supported"),
+  not only Fine/Probably Fine: step 1 must accept several statuses; about 25,000
+  authors; the November hand curation covers only Fine/Probably Fine.
