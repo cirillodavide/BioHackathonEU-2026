@@ -1,0 +1,14 @@
+{
+  "step": "19_affiliations_clean",
+  "date": "2026-12-11T10:59:43",
+  "current_year": 2026,
+  "history_rows_before": 155428,
+  "history_rows_after": 154682,
+  "authors_with_dropped_years": 511,
+  "earliest_year_before": 1912,
+  "earliest_year_after": 1950,
+  "latest_year_after": 2026,
+  "fullcareer_first_year_changed": 483,
+  "window_cells_changed_by_namesake_rule": 0,
+  "window_authors_changed_by_future_years": 29
+}

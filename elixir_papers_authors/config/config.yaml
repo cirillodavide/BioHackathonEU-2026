@@ -2,3 +2,58 @@
 
 fine_papers:
   status: Fine/Probably Fine       # the rows of the ELIXIR sheet the on-site team kept
+
+# Corrections after November (steps 18 to 21): years OpenAlex gives an author that
+# belong to an older namesake. The same rule for publication years (step 18) and
+# affiliation years (step 19).
+career_years:
+  min_year: 1940        # years before it are dropped
+  max_gap: 10           # walking back from the latest year, the career starts after the first gap longer than this
+  protect_from: 2013    # years from this one on are never dropped (ELIXIR's window)
+  # years after the current year (the year of the run) are dropped too
+
+academic_age:
+  test_ids: [A5068643623, A5030731998, A5055611974, A5112832589]   # November first years 1676, 1829, 1862, 1881: in every --sample test
+  seed: 2026            # random authors of --sample and of the ORCID check (step 21)
+  orcid_check_random: 6 # authors drawn at random for the ORCID check, besides test_ids
+  # Rule 4, for profiles where OpenAlex merged several namesakes with continuous years
+  # (A5068643623: works every decade since 1951): when the academic age is still above this
+  # after rules 1-3, only the works signed with the institutions (or their parents) of the
+  # author's ELIXIR papers count. A5068643623: 1951 -> 1980; the ORCID record starts in 1979.
+  anchor_above_age: 50
+
+# Gender of every person (step 22), with prenomen (github.com/Oliph/prenomen, version in
+# config/requirements_gender.txt): name dictionaries first, a language model when they are
+# not conclusive. The model is any endpoint speaking the OpenAI chat completions API with
+# JSON-schema structured output. Choose one backend:
+#   hpc  a model served on your own cluster with vLLM (MareNostrum 5: scripts/mn5/gender.sbatch).
+#        The names never leave the cluster. As in November.
+#   api  a hosted model, paid with your own credits. The names of the authors are sent to
+#        that provider: allowed only with send_names_outside: true (check GDPR and ethics first).
+gender:
+  backend: hpc
+  send_names_outside: false
+  dictionaries: [wgnd, chinese_pinyin, chinese_cn, naampy]   # PRENOMEN_DICT_DIR says where they are
+  dict_bypass_threshold: 0.85      # November: the model is asked below this dictionary confidence
+  max_workers: 512                 # requests in flight (November: 512 against its own server)
+  backends:
+    hpc:
+      model: Qwen/Qwen3.6-27B-FP8                # November's model (llm.yaml)
+      base_url: http://localhost:8000/v1         # the vLLM server the sbatch starts; GENDER_BASE_URL overrides it
+      api_key_env: null                          # vLLM without authentication
+      parameters:                                # November's llm.yaml
+        temperature: 0.1
+        top_p: 0.8
+        presence_penalty: 1.5
+        max_tokens: 256
+        extra_body:                              # vLLM-only settings
+          top_k: 20
+          chat_template_kwargs: {enable_thinking: false}
+    api:
+      model: gpt-4o-mini                         # any model of the provider with structured output
+      base_url: https://api.openai.com/v1
+      api_key_env: GENDER_API_KEY                # the variable holding your key (never the key itself)
+      max_workers: 16                            # hosted APIs limit the rate
+      parameters:
+        temperature: 0.1
+        max_tokens: 256

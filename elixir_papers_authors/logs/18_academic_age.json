@@ -1,0 +1,18 @@
+{
+  "step": "18_academic_age",
+  "date": "2026-12-11T10:57:11",
+  "authors": 11269,
+  "sample": "",
+  "current_year": 2026,
+  "with_first_pub_year": 11269,
+  "with_dropped_years": 866,
+  "works_dropped": 18942,
+  "earliest_first_pub_year": 1950,
+  "latest_last_pub_year": 2026,
+  "academic_age_over_60": 5,
+  "anchored_on_elixir_institutions": 210,
+  "anchor_none_available": 18,
+  "first_year_changed_rule": 761,
+  "first_year_changed_openalex_changed": 419,
+  "first_year_changed_not_in_november": 332
+}
